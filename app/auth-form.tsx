@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "../lib/supabase/client";
 
-type AccountRole = "boutique" | "producteur" | "livreur" | "admin";
-type RegistrationRole = Exclude<AccountRole, "admin">;
+type AccountRole = "boutique" | "producteur" | "livreur" | "relais" | "admin";
+type RegistrationRole = Exclude<AccountRole, "admin" | "relais">;
 type AuthMode = "login" | "signup";
 
 const roles: { value: RegistrationRole; label: string; detail: string; icon: string }[] = [
@@ -30,7 +30,7 @@ function phoneToEmail(value: string) {
 }
 
 function rolePath(role: unknown): string | null {
-  if (role === "boutique" || role === "producteur" || role === "livreur" || role === "admin") {
+  if (role === "boutique" || role === "producteur" || role === "livreur" || role === "relais" || role === "admin") {
     return `/${role}`;
   }
 

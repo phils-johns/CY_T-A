@@ -1,9 +1,19 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
+import {
+  AccountManager,
+  PaymentReviewList,
+  SettingsEditor,
+  type AppSetting,
+  type ManagedAccount,
+  type PaymentReview,
+} from "../admin-tools";
+import { AccountSecurityForm } from "../account-security-form";
 import { ValidateAccountButton } from "../validate-account-button";
 import { SignOutButton } from "../sign-out-button";
+import { CreateOrderForm, OrderList, StockManager, type WorkflowOrder } from "../order-workflows";
 import { createClient } from "../../lib/supabase/server";
-import type { OrderStatus, UserRole } from "../../types/database";
+import type { UserRole } from "../../types/database";
 
 const roleTitles: Record<UserRole, string> = {
   boutique: "Espace commerçant",
@@ -21,27 +31,22 @@ const rolePaths: Record<UserRole, string> = {
   admin: "/admin",
 };
 
-const orderStatusLabels: Record<OrderStatus, string> = {
-  pending: "En attente",
-  accepted: "Acceptée",
-  in_delivery: "En livraison",
-  delivered: "Livrée",
-  paid: "Payée",
-  cancelled: "Annulée",
-};
-
 function isUserRole(value: string): value is UserRole {
   return value in rolePaths;
 }
 
-function statusClass(status: OrderStatus) {
-  if (status === "delivered" || status === "paid") return "status-green";
-  if (status === "cancelled") return "status-gray";
-  return "status-orange";
-}
-
 function formatFcfa(amount: number) {
   return `${new Intl.NumberFormat("fr-FR").format(amount)} F`;
+}
+
+function DashboardHeader({ name, role, city }: { name: string; role: UserRole; city: string | null }) {
+  return (
+    <div className="greeting-row">
+      <span className="date">{new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date())}</span>
+      <h1>Bonjour, {name}</h1>
+      <p>{roleTitles[role]} · {city ?? "Ville non renseignée"}</p>
+    </div>
+  );
 }
 
 export default async function RoleDashboard({
@@ -78,6 +83,22 @@ export default async function RoleDashboard({
   if (!profile || !isUserRole(profile.role)) redirect("/");
   if (profile.role !== requestedRole) redirect(rolePaths[profile.role]);
 
+  if (profile.must_change_pin) {
+    return (
+      <main className="dashboard">
+        <header className="topbar">
+          <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
+          <SignOutButton />
+        </header>
+        <section className="dashboard-content">
+          <h1>Changez votre PIN temporaire</h1>
+          <p>Choisissez un nouveau code à 6 chiffres pour sécuriser votre compte.</p>
+          <AccountSecurityForm />
+        </section>
+      </main>
+    );
+  }
+
   if (!profile.is_active && profile.role !== "boutique") {
     return (
       <main className="dashboard">
@@ -86,70 +107,62 @@ export default async function RoleDashboard({
           <SignOutButton />
         </header>
         <section className="dashboard-content">
-          <div className="role-notice">
-            Votre compte attend la validation de l’administration. Votre espace sera activé après vérification.
-          </div>
-          <h1>Bonjour, {profile.full_name}</h1>
-          <p>{roleTitles[profile.role]} · {profile.city ?? "Ville non renseignée"}</p>
+          <div className="role-notice">Votre compte attend la validation de l’administration. Votre espace sera activé après vérification.</div>
+          <DashboardHeader name={profile.full_name} role={profile.role} city={profile.city} />
         </section>
       </main>
     );
   }
 
-  const { data: orders, error: ordersError } = await supabase
+  const ordersResult = await supabase
     .from("orders")
-    .select("id, order_no, status, total_fcfa, commission_fcfa, commission_status, delivery_city, created_at")
+    .select("id, order_no, status, total_fcfa, commission_fcfa, commission_status, delivery_city, notes, created_at")
     .order("created_at", { ascending: false })
-    .limit(10);
+    .limit(50);
 
-  let stockItems: { id: string; name: string; quantity: number; unit: string; is_available: boolean }[] = [];
+  const orderIds = (ordersResult.data ?? []).map((order) => order.id);
+  const [itemsResult, deliveriesResult] = orderIds.length > 0
+    ? await Promise.all([
+      supabase.from("order_items").select("id, order_id, product_name, quantity, unit").in("order_id", orderIds),
+      supabase.from("deliveries").select("id, order_id, status, livreur_id").in("order_id", orderIds),
+    ])
+    : [{ data: [], error: null }, { data: [], error: null }];
+
+  const orderItems = itemsResult.data ?? [];
+  const deliveries = deliveriesResult.data ?? [];
+  const orders: WorkflowOrder[] = (ordersResult.data ?? []).map((order) => ({
+    ...order,
+    items: orderItems.filter((item) => item.order_id === order.id).map(({ product_name, quantity, unit }) => ({ product_name, quantity, unit })),
+    delivery: deliveries.find((delivery) => delivery.order_id === order.id) ?? null,
+  }));
+  const ordersError = ordersResult.error?.message ?? itemsResult.error?.message ?? deliveriesResult.error?.message ?? "";
+
+  let stockItems: {
+    id: string;
+    name: string;
+    quantity: number;
+    unit: string;
+    unit_price_fcfa: number | null;
+    is_available: boolean;
+  }[] = [];
   let stockError = "";
   if (profile.role === "producteur") {
     const result = await supabase
       .from("stock_items")
-      .select("id, name, quantity, unit, is_available")
+      .select("id, name, quantity, unit, unit_price_fcfa, is_available")
       .eq("producer_id", authData.user.id)
       .order("created_at", { ascending: false })
-      .limit(10);
+      .limit(50);
     stockItems = result.data ?? [];
-    if (result.error) stockError = "Le stock n’a pas pu être chargé.";
+    if (result.error) stockError = result.error.message;
   }
 
-  let deliveries: { id: string; status: string; order_id: string }[] = [];
-  let availableDeliveries: { id: string; status: string; order_id: string }[] = [];
-  let availableOrders: OrderRow[] = [];
-  let deliveryError = "";
-  if (profile.role === "livreur") {
-    const [assignedResult, availableResult] = await Promise.all([
-      supabase
-      .from("deliveries")
-      .select("id, status, order_id")
-      .eq("livreur_id", authData.user.id)
-      .order("accepted_at", { ascending: false })
-      .limit(10),
-      supabase
-        .from("deliveries")
-        .select("id, status, order_id")
-        .eq("status", "open")
-        .is("livreur_id", null)
-        .limit(10),
-    ]);
-    deliveries = assignedResult.data ?? [];
-    availableDeliveries = availableResult.data ?? [];
-    if (assignedResult.error || availableResult.error) {
-      deliveryError = "Les courses n’ont pas pu être chargées.";
-    }
-
-    if (availableDeliveries.length > 0) {
-      const result = await supabase
-        .from("orders")
-        .select("id, order_no, status, total_fcfa, commission_fcfa, commission_status, delivery_city, created_at")
-        .in("id", availableDeliveries.map((delivery) => delivery.order_id));
-      availableOrders = result.data ?? [];
-      if (result.error) deliveryError = "Les détails des courses disponibles n’ont pas pu être chargés.";
-    }
-  }
-
+  let accounts: ManagedAccount[] = [];
+  let pendingAccounts: ManagedAccount[] = [];
+  let accountError = "";
+  let boutiques: { id: string; full_name: string; city: string | null }[] = [];
+  let payments: PaymentReview[] = [];
+  let adminSettings: AppSetting[] = [];
   let adminSummary: {
     total_orders: number;
     orders_in_progress: number;
@@ -158,33 +171,60 @@ export default async function RoleDashboard({
     payments_to_review: number;
   } | null = null;
   let adminError = "";
-  let pendingAccounts: PendingAccount[] = [];
-  let pendingAccountsError = "";
+
   if (profile.role === "admin") {
-    const [summaryResult, pendingAccountsResult] = await Promise.all([
+    const [summaryResult, profilesResult, paymentsResult, settingsResult] = await Promise.all([
       supabase.rpc("admin_dashboard_summary"),
-      supabase
-        .from("profiles")
-        .select("id, full_name, phone, role, city, created_at")
-        .in("role", ["producteur", "livreur"])
-        .eq("is_active", false)
-        .order("created_at", { ascending: true }),
+      supabase.from("profiles").select("id, full_name, phone, role, city, is_active, created_by").order("created_at", { ascending: false }).limit(200),
+      supabase.from("payments").select("id, order_id, kind, amount_fcfa, method, tx_ref, created_at").eq("status", "declared").order("created_at", { ascending: true }).limit(100),
+      supabase.from("settings").select("key, value").order("key"),
     ]);
 
     adminSummary = summaryResult.data?.[0] ?? null;
-    if (summaryResult.error) adminError = "Le résumé admin n’a pas pu être chargé. Vérifiez le script SQL Supabase.";
-    pendingAccounts = pendingAccountsResult.data ?? [];
-    if (pendingAccountsResult.error) {
-      pendingAccountsError = "Les comptes en attente n’ont pas pu être chargés. Vérifiez les règles RLS Supabase.";
+    if (summaryResult.error) adminError = summaryResult.error.message;
+    if (profilesResult.error) accountError = profilesResult.error.message;
+    accounts = (profilesResult.data ?? []) as ManagedAccount[];
+    pendingAccounts = accounts.filter((account) => !account.is_active && ["producteur", "livreur"].includes(account.role));
+    adminSettings = settingsResult.data ?? [];
+
+    if (paymentsResult.error) {
+      adminError = paymentsResult.error.message;
+    } else {
+      const paymentRows = paymentsResult.data ?? [];
+      const missingOrderIds = [...new Set(paymentRows.map((payment) => payment.order_id))]
+        .filter((orderId) => !orders.some((order) => order.id === orderId));
+      const missingOrdersResult = missingOrderIds.length > 0
+        ? await supabase.from("orders").select("id, order_no").in("id", missingOrderIds)
+        : { data: [], error: null };
+      if (missingOrdersResult.error) adminError = missingOrdersResult.error.message;
+      const orderNumbers = new Map([
+        ...orders.map((order) => [order.id, order.order_no] as const),
+        ...(missingOrdersResult.data ?? []).map((order) => [order.id, order.order_no] as const),
+      ]);
+      payments = paymentRows.map((payment) => ({
+        ...payment,
+        order_no: orderNumbers.get(payment.order_id) ?? "Commande",
+      }));
     }
+  } else if (profile.role === "relais") {
+    const [profilesResult, boutiquesResult] = await Promise.all([
+      supabase.from("profiles").select("id, full_name, phone, role, city, is_active, created_by").eq("created_by", authData.user.id).order("created_at", { ascending: false }).limit(100),
+      supabase.from("profiles").select("id, full_name, city").eq("created_by", authData.user.id).eq("role", "boutique").eq("is_active", true).order("full_name"),
+    ]);
+    if (profilesResult.error) accountError = profilesResult.error.message;
+    if (boutiquesResult.error) accountError = boutiquesResult.error.message;
+    accounts = (profilesResult.data ?? []) as ManagedAccount[];
+    boutiques = boutiquesResult.data ?? [];
   }
 
-  const orderRows = orders ?? [];
-  const openOrders = orderRows.filter((order) => order.status === "pending").length;
-  const dueCommission = orderRows.reduce(
+  const dueCommission = orders.reduce(
     (total, order) => order.commission_status === "due" ? total + (order.commission_fcfa ?? 0) : total,
     0,
   );
+  const producerRequests = orders.filter((order) => order.status === "pending");
+  const producerHistory = orders.filter((order) => order.status !== "pending");
+  const driverCourses = orders.filter((order) => order.delivery?.livreur_id === authData.user.id);
+  const availableCourses = orders.filter((order) => order.delivery?.status === "open" && !order.delivery.livreur_id);
 
   return (
     <main className="dashboard">
@@ -194,167 +234,84 @@ export default async function RoleDashboard({
       </header>
 
       <div className="dashboard-content">
-        <div className="greeting-row">
-          <span className="date">{new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date())}</span>
-          <h1>Bonjour, {profile.full_name} 👋</h1>
-          <p>{roleTitles[profile.role]} · {profile.city ?? "Ville non renseignée"}</p>
-        </div>
-
-        {profile.must_change_pin && (
-          <div className="role-notice">Vous devez changer votre PIN temporaire avant d’utiliser votre compte.</div>
-        )}
-        {ordersError && (
-          <p className="form-message" role="alert">
-            Impossible de charger les commandes. Vérifiez le schéma SQL et les règles RLS.
-          </p>
-        )}
-        {adminError && <p className="form-message" role="alert">{adminError}</p>}
-        {stockError && <p className="form-message" role="alert">{stockError}</p>}
-        {deliveryError && <p className="form-message" role="alert">{deliveryError}</p>}
+        <DashboardHeader name={profile.full_name} role={profile.role} city={profile.city} />
+        {ordersError && <p className="form-message" role="alert">Les commandes et leurs détails n’ont pas pu être chargés : {ordersError}</p>}
+        {accountError && <p className="form-message" role="alert">Les comptes n’ont pas pu être chargés : {accountError}</p>}
+        {stockError && <p className="form-message" role="alert">Le stock n’a pas pu être chargé : {stockError}</p>}
 
         {profile.role === "admin" ? (
           <>
             <section className="admin-stats" aria-label="Chiffres clés">
               <article className="stat-card"><span className="stat-icon">↗</span><small>Commandes au total</small><strong>{adminSummary?.total_orders ?? "—"}</strong><span className="stat-note">{adminSummary?.orders_in_progress ?? "—"} en cours</span></article>
               <article className="stat-card"><span className="stat-icon">F</span><small>Commissions dues</small><strong>{adminSummary ? formatFcfa(adminSummary.commissions_due) : "—"}</strong><span className="stat-note">Calculé par la base</span></article>
-              <article className="stat-card"><span className="stat-icon">✓</span><small>Comptes à valider</small><strong>{adminSummary?.accounts_to_validate ?? "—"}</strong><span className="stat-note">Producteurs et livreurs</span></article>
+              <article className="stat-card"><span className="stat-icon">✓</span><small>Comptes à valider</small><strong>{adminSummary?.accounts_to_validate ?? "—"}</strong><span className="stat-note">Fournisseurs, livreurs et relais</span></article>
               <article className="stat-card"><span className="stat-icon">!</span><small>Paiements à vérifier</small><strong>{adminSummary?.payments_to_review ?? "—"}</strong><span className="stat-note">Déclarations reçues</span></article>
             </section>
+            {adminError && <p className="form-message" role="alert">Une partie des données admin n’a pas pu être chargée : {adminError}</p>}
             <section className="section-block">
-              <div className="section-heading">
-                <h2>Comptes en attente de validation</h2>
-                <span className="count-pill">{pendingAccounts.length}</span>
-              </div>
-              {pendingAccountsError ? (
-                <p className="form-message" role="alert">{pendingAccountsError}</p>
-              ) : pendingAccounts.length === 0 ? (
-                <p className="empty-state">Aucun compte à valider pour le moment.</p>
-              ) : (
-                pendingAccounts.map((account) => (
-                  <article className="admin-list-card" key={account.id}>
-                    <span className="avatar avatar-producer" aria-hidden="true">
-                      {account.full_name.slice(0, 1).toUpperCase()}
-                    </span>
-                    <div className="admin-person">
-                      <strong>{account.full_name}</strong>
-                      <small>
-                        {account.phone} · {pendingRoleLabel(account.role)} · {account.city ?? "Ville non renseignée"}
-                      </small>
-                    </div>
-                    <ValidateAccountButton userId={account.id} />
-                  </article>
-                ))
-              )}
+              <div className="section-heading"><h2>Comptes en attente de validation</h2><span className="count-pill">{pendingAccounts.length}</span></div>
+              {pendingAccounts.length === 0 ? <p className="empty-state">Aucun compte à valider pour le moment.</p> : pendingAccounts.map((account) => (
+                <article className="admin-list-card" key={account.id}>
+                  <span className="avatar avatar-producer" aria-hidden="true">{account.full_name.slice(0, 1).toUpperCase()}</span>
+                  <div className="admin-person"><strong>{account.full_name}</strong><small>{account.phone} · {account.role} · {account.city ?? "Ville non renseignée"}</small></div>
+                  <ValidateAccountButton userId={account.id} />
+                </article>
+              ))}
             </section>
-            <OrdersList orders={orderRows} />
+            <section className="section-block"><div className="section-heading"><h2>Commandes</h2></div><OrderList orders={orders} role="admin" /></section>
+            <section className="section-block"><div className="section-heading"><h2>Paiements à vérifier</h2></div><PaymentReviewList payments={payments} /></section>
+            <section className="section-block">
+              <div className="section-heading"><h2>Utilisateurs</h2></div>
+              <AccountManager accounts={accounts} actorId={authData.user.id} actorRole="admin" />
+            </section>
+            <section className="section-block">
+              <div className="section-heading"><h2>Réglages de la plateforme</h2></div>
+              <SettingsEditor settings={adminSettings} />
+            </section>
+          </>
+        ) : profile.role === "boutique" ? (
+          <>
+            <section className="section-block">
+              <div className="section-heading"><h2>Nouvelle demande</h2></div>
+              <CreateOrderForm userId={authData.user.id} defaultCity={profile.city ?? ""} boutiques={[]} isRelay={false} />
+            </section>
+            <section className="section-block"><div className="section-heading"><h2>Mes commandes</h2></div><OrderList orders={orders} role="boutique" /></section>
           </>
         ) : profile.role === "producteur" ? (
           <>
             <div className="commission-reminder">
               <div><small>Commission à régler</small><strong>{formatFcfa(dueCommission)}</strong></div>
             </div>
-            <section className="section-block">
-              <div className="section-heading"><h2>Demandes ouvertes</h2><span className="count-pill">{openOrders}</span></div>
-              <OrdersList orders={orderRows.filter((order) => order.status === "pending")} compact />
-            </section>
+            <section className="section-block"><div className="section-heading"><h2>Demandes ouvertes</h2><span className="count-pill">{producerRequests.length}</span></div><OrderList orders={producerRequests} role="producteur" compact /></section>
+            <section className="section-block"><div className="section-heading"><h2>Mes commandes</h2></div><OrderList orders={producerHistory} role="producteur" /></section>
             <section className="section-block">
               <div className="section-heading"><h2>Mon stock</h2></div>
-              {stockItems.length === 0 ? <p className="empty-state">Aucun produit en stock pour le moment.</p> : (
-                <div className="orders-list">
-                  {stockItems.map((item) => (
-                    <article className="stock-item" key={item.id}>
-                      <span className="stock-symbol">{item.name.slice(0, 1).toUpperCase()}</span>
-                      <div className="stock-details"><strong>{item.name}</strong><small>{item.quantity} {item.unit} · {item.is_available ? "Disponible" : "Indisponible"}</small></div>
-                    </article>
-                  ))}
-                </div>
-              )}
+              <StockManager items={stockItems} />
             </section>
           </>
         ) : profile.role === "livreur" ? (
           <>
             <div className="driver-summary">
-            <div className="driver-summary-card"><span className="summary-icon">↗</span><div><small>Mes courses actives</small><strong>{deliveries.length}</strong></div></div>
-            <div className="driver-summary-card"><span className="summary-icon summary-icon-light">F</span><div><small>Courses disponibles</small><strong>{availableDeliveries.length}</strong></div></div>
+              <div className="driver-summary-card"><span className="summary-icon">↗</span><div><small>Mes courses</small><strong>{driverCourses.length}</strong></div></div>
+              <div className="driver-summary-card"><span className="summary-icon summary-icon-light">F</span><div><small>Courses disponibles</small><strong>{availableCourses.length}</strong></div></div>
             </div>
-            <section className="section-block">
-              <div className="section-heading"><h2>Mes courses</h2></div>
-              {deliveryError ? <p className="form-message">{deliveryError}</p> : deliveries.length === 0 ? (
-                <p className="empty-state">Aucune course acceptée pour le moment.</p>
-              ) : (
-                <div className="orders-list">
-                  {deliveries.map((delivery) => (
-                    <article className="compact-order" key={delivery.id}>
-                      <div className="product-mark">↗</div>
-                      <div className="compact-info"><strong>Course en cours</strong><span>{delivery.status.replaceAll("_", " ")}</span></div>
-                      <span className="status-badge status-orange">Suivi</span>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
-            <section className="section-block">
-              <div className="section-heading"><h2>Courses disponibles</h2></div>
-              <OrdersList orders={availableOrders} compact />
-            </section>
+            <section className="section-block"><div className="section-heading"><h2>Courses disponibles dans votre zone</h2></div><OrderList orders={availableCourses} role="livreur" compact /></section>
+            <section className="section-block"><div className="section-heading"><h2>Mes courses</h2></div><OrderList orders={driverCourses} role="livreur" /></section>
           </>
         ) : (
-          <OrdersList orders={orderRows} />
+          <>
+            <section className="section-block">
+              <div className="section-heading"><h2>Saisir une demande pour une boutique</h2></div>
+              <CreateOrderForm userId={authData.user.id} defaultCity={profile.city ?? ""} boutiques={boutiques} isRelay />
+            </section>
+            <section className="section-block"><div className="section-heading"><h2>Commandes saisies</h2></div><OrderList orders={orders} role="relais" /></section>
+            <section className="section-block">
+              <div className="section-heading"><h2>Comptes des boutiques</h2></div>
+              <AccountManager accounts={accounts} actorId={authData.user.id} actorRole="relais" />
+            </section>
+          </>
         )}
       </div>
     </main>
-  );
-}
-
-type OrderRow = {
-  id: string;
-  order_no: string;
-  status: OrderStatus;
-  total_fcfa: number | null;
-  commission_fcfa: number | null;
-  commission_status: string;
-  delivery_city: string;
-  created_at: string;
-};
-
-type PendingAccount = {
-  id: string;
-  full_name: string;
-  phone: string;
-  role: UserRole;
-  city: string | null;
-  created_at: string;
-};
-
-function pendingRoleLabel(role: UserRole) {
-  if (role === "producteur") return "Fournisseur";
-  if (role === "livreur") return "Livreur";
-  return "Autre";
-}
-
-function OrdersList({ orders, compact = false }: { orders: OrderRow[]; compact?: boolean }) {
-  return (
-    <section className="section-block">
-      <div className="section-heading"><h2>{compact ? "Demandes disponibles" : "Commandes récentes"}</h2></div>
-      {orders.length === 0 ? (
-        <p className="empty-state">Aucune commande pour le moment.</p>
-      ) : (
-        <div className="orders-list">
-          {orders.map((order) => (
-            <article className="compact-order" key={order.id}>
-              <div className="product-mark">C</div>
-              <div className="compact-info">
-                <strong>{order.order_no}</strong>
-                <span>{order.delivery_city} · {new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(new Date(order.created_at))}</span>
-              </div>
-              <div className="compact-status">
-                <strong>{order.total_fcfa === null ? "Prix à définir" : formatFcfa(order.total_fcfa)}</strong>
-                <span className={`status-badge ${statusClass(order.status)}`}>{orderStatusLabels[order.status]}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-    </section>
   );
 }

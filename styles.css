@@ -952,6 +952,80 @@ button { cursor: pointer; }
   line-height: 1.5;
 }
 
+.workflow-form {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 18px;
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.workflow-form h3 { margin: 0 0 5px; font-size: 15px; }
+.workflow-form label, .workflow-actions label { font-size: 11px; }
+.workflow-form .form-input, .workflow-actions .form-input { margin: 0; }
+.workflow-form .phone-field { margin: 0; }
+.workflow-form .primary-button, .workflow-actions .primary-button { min-height: 46px; height: auto; padding: 10px 12px; }
+.workflow-form .outline-button, .workflow-actions .outline-button { width: 100%; }
+.workflow-form textarea.workflow-notes { height: auto; min-height: 78px; padding: 11px; resize: vertical; }
+.workflow-items { display: grid; gap: 7px; }
+.workflow-item-row { display: grid; grid-template-columns: minmax(0, 1fr) .55fr .55fr; align-items: center; gap: 7px; }
+.workflow-item-row .form-input { min-width: 0; padding: 0 8px; }
+.workflow-item-row .outline-button { width: 38px; min-height: 42px; padding: 0; }
+.workflow-order { flex-wrap: wrap; align-items: flex-start; }
+.workflow-order .compact-info { min-width: 120px; }
+.workflow-order .compact-info span { font-size: 10px; line-height: 1.4; }
+.workflow-order .compact-status { margin-left: auto; }
+.workflow-actions { display: grid; grid-template-columns: 1fr; gap: 7px; width: 100%; padding: 10px 0 0 58px; }
+.success-message, .temporary-pin {
+  margin: 5px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #edf7ee;
+  color: #2e6d34;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.temporary-pin { background: #fff3ea; color: #8a3c00; overflow-wrap: anywhere; }
+.admin-tools { display: grid; gap: 14px; }
+.account-manager-row { flex-wrap: wrap; }
+.account-manager-row .admin-person { min-width: 130px; }
+.account-manager-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.account-manager-actions .small-action, .account-manager-actions .stock-toggle { white-space: nowrap; }
+.admin-payment-card { padding: 13px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-surface); }
+.settings-form { margin-top: 10px; }
+.connection-banner {
+  position: fixed;
+  z-index: 100;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 24px));
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 12px;
+  background: #222;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.install-app-button {
+  position: fixed;
+  z-index: 30;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 14px;
+  background: var(--orange);
+  color: white;
+  box-shadow: 0 8px 24px rgba(92,48,16,.22);
+  font-size: 11px;
+}
+
 .toast {
   position: fixed;
   z-index: 50;

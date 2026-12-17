@@ -92,11 +92,22 @@ export interface Database {
     Views: Record<string, never>;
     Functions: {
       accept_order: { Args: { p_order_id: string; p_total_fcfa: number }; Returns: string };
+      create_order: {
+        Args: {
+          p_boutique_id: string;
+          p_delivery_city: string;
+          p_notes: string | null;
+          p_items: { product_name: string; quantity: number; unit: string }[];
+        };
+        Returns: string;
+      };
+      cancel_order: { Args: { p_order_id: string }; Returns: undefined };
       accept_delivery: { Args: { p_delivery_id: string }; Returns: undefined };
       set_delivery_status: {
         Args: { p_delivery_id: string; p_status: "picked_up" | "delivered" };
         Returns: undefined;
       };
+      confirm_delivery_received: { Args: { p_order_id: string }; Returns: undefined };
       confirm_order_payment: { Args: { p_order_id: string }; Returns: undefined };
       report_commission: {
         Args: { p_order_id: string; p_method: PaymentMethod; p_tx_ref: string | null };

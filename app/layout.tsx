@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../styles.css";
+import { PwaControls } from "./pwa-controls";
 
 export const metadata: Metadata = {
   title: "CY-TRADE AFRICA",
@@ -25,7 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        <PwaControls />
+        {children}
+      </body>
     </html>
   );
 }

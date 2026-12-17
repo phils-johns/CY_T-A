@@ -32,7 +32,11 @@ L’application est disponible sur <http://localhost:3000>.
 
 Pour appliquer ces droits à une installation existante, exécutez [`supabase/admin_full_access.sql`](./supabase/admin_full_access.sql) dans le SQL Editor Supabase.
 
-N’ajoutez jamais de clé `service_role` ou de fichier `.env.local` au dépôt. La clé publishable configurée par l’application est destinée au client ; les règles d’accès sont appliquées avec RLS.
+Pour activer la création des commandes, l’annulation sécurisée, l’accès relais et le retour à l’état « commission due » après rejet, exécutez ensuite [`supabase/workflow_features.sql`](./supabase/workflow_features.sql) dans le SQL Editor Supabase. Ce script doit être appliqué une fois au projet distant après `schema.sql`.
+
+La création de comptes par admin/relais et la réinitialisation de PIN nécessitent `SUPABASE_SERVICE_ROLE_KEY` dans l’environnement serveur (`.env.local` et les variables Vercel). Cette clé n’est utilisée que dans les Server Actions et ne doit jamais être préfixée par `NEXT_PUBLIC_` ni envoyée au navigateur.
+
+N’ajoutez jamais une vraie clé `service_role` ou un fichier `.env.local` au dépôt. La clé publishable configurée par l’application est destinée au client ; les accès ordinaires restent contrôlés par RLS.
 
 ## Vérifications et production
 
