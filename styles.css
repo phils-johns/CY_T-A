@@ -6,9 +6,9 @@
   --orange-pale: #fff3ea;
   --text: #111111;
   --muted: #46545d;
-  --page-background: #e5eaed;
+  --page-background: #07090b;
   --surface: #edf1f3;
-  --card-surface: rgba(249, 251, 252, .86);
+  --card-surface: rgba(249, 251, 252, .82);
   --border: #cbd4d8;
 }
 
@@ -21,8 +21,8 @@ html, body {
   font-weight: 700;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(111, 139, 151, .16), transparent 34%),
-    radial-gradient(ellipse at 88% 84%, rgba(255, 106, 0, .06), transparent 30%),
+    radial-gradient(ellipse at 12% 10%, rgba(111, 139, 151, .3), transparent 34%),
+    radial-gradient(ellipse at 88% 84%, rgba(255, 106, 0, .1), transparent 30%),
     var(--page-background);
 }
 
@@ -41,9 +41,9 @@ button { cursor: pointer; }
   align-items: center;
   padding: max(36px, env(safe-area-inset-top)) 20px 28px;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255,106,0,.09), transparent 24%),
-    radial-gradient(circle at 12% 80%, rgba(91, 120, 134, .16), transparent 32%),
-    linear-gradient(180deg, #e8edef 0%, #e1e7ea 65%, #e8e8e5 100%);
+    radial-gradient(circle at 85% 15%, rgba(255,106,0,.2), transparent 24%),
+    radial-gradient(circle at 12% 80%, rgba(91, 120, 134, .32), transparent 32%),
+    linear-gradient(180deg, #07090b 0%, #111518 65%, #080a0c 100%);
 }
 
 .auth-brand {
@@ -259,8 +259,8 @@ button { cursor: pointer; }
 .dashboard {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 12% 8%, rgba(111, 139, 151, .15), transparent 32%),
-    radial-gradient(ellipse at 90% 72%, rgba(255, 106, 0, .05), transparent 30%),
+    radial-gradient(ellipse at 12% 8%, rgba(111, 139, 151, .3), transparent 32%),
+    radial-gradient(ellipse at 90% 72%, rgba(255, 106, 0, .09), transparent 30%),
     var(--page-background);
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
 }
@@ -301,6 +301,12 @@ button { cursor: pointer; }
   width: min(680px, 100%);
   margin: 0 auto;
   padding: 24px 20px 20px;
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.18);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
 }
 .greeting-row { margin-bottom: 18px; }
 .date {
