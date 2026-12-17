@@ -6,9 +6,9 @@
   --orange-pale: #fff3ea;
   --text: #111111;
   --muted: #46545d;
-  --page-background: #07090b;
+  --page-background: #fff4e9;
   --surface: #edf1f3;
-  --card-surface: rgba(249, 251, 252, .82);
+  --card-surface: rgba(255, 255, 255, .4);
   --border: #cbd4d8;
 }
 
@@ -21,9 +21,9 @@ html, body {
   font-weight: 700;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(111, 139, 151, .3), transparent 34%),
-    radial-gradient(ellipse at 88% 84%, rgba(255, 106, 0, .1), transparent 30%),
-    var(--page-background);
+    radial-gradient(ellipse at 12% 10%, rgba(255, 106, 0, .76), transparent 38%),
+    radial-gradient(ellipse at 88% 84%, rgba(255, 255, 255, .96), transparent 40%),
+    linear-gradient(135deg, #fff 0%, #f7a164 48%, #fff6ee 100%);
 }
 
 button, input { font: inherit; }
@@ -41,14 +41,43 @@ button { cursor: pointer; }
   align-items: center;
   padding: max(36px, env(safe-area-inset-top)) 20px 28px;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255,106,0,.2), transparent 24%),
-    radial-gradient(circle at 12% 80%, rgba(91, 120, 134, .32), transparent 32%),
-    linear-gradient(180deg, #07090b 0%, #111518 65%, #080a0c 100%);
+    radial-gradient(circle at 85% 15%, rgba(255,106,0,.78), transparent 28%),
+    radial-gradient(circle at 12% 80%, rgba(255,255,255,.94), transparent 38%),
+    linear-gradient(140deg, #fff9f4 0%, #f59a51 52%, #fff 100%);
 }
 
 .auth-brand {
   width: min(260px, 72%);
   margin: 8px 0 52px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.auth-card,
+.auth-brand,
+.dashboard-content,
+.topbar,
+.order-card,
+.compact-order,
+.available-trip,
+.driver-summary-card,
+.driver-trip-card,
+.payment-card,
+.settings-card,
+.supplier-request,
+.stock-item,
+.stat-card,
+.admin-table,
+.admin-list-card,
+.dashboard-error {
+  border-color: rgba(255, 255, 255, .72);
+  box-shadow:
+    0 12px 32px rgba(92, 48, 16, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .64);
 }
 
 .auth-brand img { width: 100%; height: auto; display: block; }
@@ -259,9 +288,9 @@ button { cursor: pointer; }
 .dashboard {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 12% 8%, rgba(111, 139, 151, .3), transparent 32%),
-    radial-gradient(ellipse at 90% 72%, rgba(255, 106, 0, .09), transparent 30%),
-    var(--page-background);
+    radial-gradient(ellipse at 12% 8%, rgba(255, 106, 0, .78), transparent 36%),
+    radial-gradient(ellipse at 90% 72%, rgba(255, 255, 255, .96), transparent 42%),
+    linear-gradient(135deg, #fff 0%, #efa064 52%, #fff8f2 100%);
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
 }
 .topbar {
@@ -302,8 +331,8 @@ button { cursor: pointer; }
   margin: 0 auto;
   padding: 24px 20px 20px;
   background: var(--card-surface);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
   border: 1px solid rgba(255,255,255,.18);
   border-top: 0;
   border-radius: 0 0 18px 18px;
@@ -935,6 +964,8 @@ button { cursor: pointer; }
 }
 
 .auth-card,
+.auth-brand,
+.dashboard-content,
 .phone-field,
 .form-input,
 .role-option,
