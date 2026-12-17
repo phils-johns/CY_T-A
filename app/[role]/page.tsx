@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
+import { ValidateAccountButton } from "../validate-account-button";
 import { SignOutButton } from "../sign-out-button";
 import { createClient } from "../../lib/supabase/server";
 import type { OrderStatus, UserRole } from "../../types/database";
@@ -157,10 +158,25 @@ export default async function RoleDashboard({
     payments_to_review: number;
   } | null = null;
   let adminError = "";
+  let pendingAccounts: PendingAccount[] = [];
+  let pendingAccountsError = "";
   if (profile.role === "admin") {
-    const result = await supabase.rpc("admin_dashboard_summary");
-    adminSummary = result.data?.[0] ?? null;
-    if (result.error) adminError = "Le résumé admin n’a pas pu être chargé. Vérifiez le script SQL Supabase.";
+    const [summaryResult, pendingAccountsResult] = await Promise.all([
+      supabase.rpc("admin_dashboard_summary"),
+      supabase
+        .from("profiles")
+        .select("id, full_name, phone, role, city, created_at")
+        .in("role", ["producteur", "livreur"])
+        .eq("is_active", false)
+        .order("created_at", { ascending: true }),
+    ]);
+
+    adminSummary = summaryResult.data?.[0] ?? null;
+    if (summaryResult.error) adminError = "Le résumé admin n’a pas pu être chargé. Vérifiez le script SQL Supabase.";
+    pendingAccounts = pendingAccountsResult.data ?? [];
+    if (pendingAccountsResult.error) {
+      pendingAccountsError = "Les comptes en attente n’ont pas pu être chargés. Vérifiez les règles RLS Supabase.";
+    }
   }
 
   const orderRows = orders ?? [];
@@ -203,6 +219,32 @@ export default async function RoleDashboard({
               <article className="stat-card"><span className="stat-icon">F</span><small>Commissions dues</small><strong>{adminSummary ? formatFcfa(adminSummary.commissions_due) : "—"}</strong><span className="stat-note">Calculé par la base</span></article>
               <article className="stat-card"><span className="stat-icon">✓</span><small>Comptes à valider</small><strong>{adminSummary?.accounts_to_validate ?? "—"}</strong><span className="stat-note">Producteurs et livreurs</span></article>
               <article className="stat-card"><span className="stat-icon">!</span><small>Paiements à vérifier</small><strong>{adminSummary?.payments_to_review ?? "—"}</strong><span className="stat-note">Déclarations reçues</span></article>
+            </section>
+            <section className="section-block">
+              <div className="section-heading">
+                <h2>Comptes en attente de validation</h2>
+                <span className="count-pill">{pendingAccounts.length}</span>
+              </div>
+              {pendingAccountsError ? (
+                <p className="form-message" role="alert">{pendingAccountsError}</p>
+              ) : pendingAccounts.length === 0 ? (
+                <p className="empty-state">Aucun compte à valider pour le moment.</p>
+              ) : (
+                pendingAccounts.map((account) => (
+                  <article className="admin-list-card" key={account.id}>
+                    <span className="avatar avatar-producer" aria-hidden="true">
+                      {account.full_name.slice(0, 1).toUpperCase()}
+                    </span>
+                    <div className="admin-person">
+                      <strong>{account.full_name}</strong>
+                      <small>
+                        {account.phone} · {pendingRoleLabel(account.role)} · {account.city ?? "Ville non renseignée"}
+                      </small>
+                    </div>
+                    <ValidateAccountButton userId={account.id} />
+                  </article>
+                ))
+              )}
             </section>
             <OrdersList orders={orderRows} />
           </>
@@ -274,6 +316,21 @@ type OrderRow = {
   delivery_city: string;
   created_at: string;
 };
+
+type PendingAccount = {
+  id: string;
+  full_name: string;
+  phone: string;
+  role: UserRole;
+  city: string | null;
+  created_at: string;
+};
+
+function pendingRoleLabel(role: UserRole) {
+  if (role === "producteur") return "Fournisseur";
+  if (role === "livreur") return "Livreur";
+  return "Autre";
+}
 
 function OrdersList({ orders, compact = false }: { orders: OrderRow[]; compact?: boolean }) {
   return (

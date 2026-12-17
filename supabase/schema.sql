@@ -153,6 +153,36 @@ as $$
   );
 $$;
 
+create or replace function public.protect_profile_admin_fields()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is not null
+    and not public.is_admin()
+    and (
+      new.phone is distinct from old.phone
+      or new.role is distinct from old.role
+      or new.is_active is distinct from old.is_active
+      or new.must_change_pin is distinct from old.must_change_pin
+      or new.created_by is distinct from old.created_by
+      or new.created_at is distinct from old.created_at
+    )
+  then
+    raise exception 'Seuls les administrateurs peuvent modifier les champs protégés du profil';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_protect_admin_fields on public.profiles;
+create trigger profiles_protect_admin_fields
+  before update on public.profiles
+  for each row execute function public.protect_profile_admin_fields();
+
 create or replace function public.is_active_role(p_role public.user_role)
 returns boolean
 language sql
@@ -571,6 +601,12 @@ for update to authenticated
 using (id = auth.uid())
 with check (id = auth.uid());
 
+drop policy if exists "profiles admin full access" on public.profiles;
+create policy "profiles admin full access" on public.profiles
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
+
 drop policy if exists "settings read authenticated" on public.settings;
 create policy "settings read authenticated" on public.settings
 for select to authenticated using (true);
@@ -608,9 +644,25 @@ create policy "stock producer delete" on public.stock_items
 for delete to authenticated
 using (producer_id = auth.uid() and public.is_active_role('producteur'));
 
+drop policy if exists "stock items admin full access" on public.stock_items;
+create policy "stock items admin full access" on public.stock_items
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
+
+drop policy if exists "orders_select" on public.orders;
+drop policy if exists "orders_insert_boutique" on public.orders;
+drop policy if exists "orders_update_limited" on public.orders;
+
 drop policy if exists "orders read by parties and eligible roles" on public.orders;
 create policy "orders read by parties and eligible roles" on public.orders
 for select to authenticated using (public.can_view_order(id));
+
+drop policy if exists "orders admin full access" on public.orders;
+create policy "orders admin full access" on public.orders
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
 
 drop policy if exists "boutique create own pending orders" on public.orders;
 create policy "boutique create own pending orders" on public.orders
@@ -653,14 +705,32 @@ with check (
   )
 );
 
+drop policy if exists "order items admin full access" on public.order_items;
+create policy "order items admin full access" on public.order_items
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
+
 drop policy if exists "deliveries read by assigned parties and eligible drivers" on public.deliveries;
 create policy "deliveries read by assigned parties and eligible drivers" on public.deliveries
 for select to authenticated using (public.can_view_delivery(id));
+
+drop policy if exists "deliveries admin full access" on public.deliveries;
+create policy "deliveries admin full access" on public.deliveries
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
 
 drop policy if exists "payments read by parties" on public.payments;
 create policy "payments read by parties" on public.payments
 for select to authenticated
 using (public.is_admin() or declared_by = auth.uid() or public.can_view_order(order_id));
+
+drop policy if exists "payments admin full access" on public.payments;
+create policy "payments admin full access" on public.payments
+for all to authenticated
+using (public.is_admin())
+with check (public.is_admin());
 
 drop policy if exists "parties declare payments" on public.payments;
 create policy "parties declare payments" on public.payments
@@ -676,22 +746,25 @@ with check (
 );
 
 grant usage on schema public to authenticated;
+revoke all on public.profiles from authenticated;
 grant select on public.profiles to authenticated;
-revoke update on public.profiles from authenticated;
-grant update (full_name, city, zone) on public.profiles to authenticated;
+grant insert (id, phone, full_name, role, city, zone, is_active, must_change_pin, created_by, created_at)
+  on public.profiles to authenticated;
+grant update (phone, full_name, role, city, zone, is_active, must_change_pin, created_by, created_at)
+  on public.profiles to authenticated;
+grant delete on public.profiles to authenticated;
 grant select on public.settings to authenticated;
 grant insert, update, delete on public.settings to authenticated;
 grant select, insert, update, delete on public.stock_items to authenticated;
-grant select on public.orders to authenticated;
-grant insert (boutique_id, entered_by, delivery_city, notes) on public.orders to authenticated;
+grant select, insert, update, delete on public.orders to authenticated;
 grant usage on sequence public.order_no_seq to authenticated;
-grant select, insert on public.order_items to authenticated;
-grant select on public.deliveries to authenticated;
-grant select on public.payments to authenticated;
-grant insert (order_id, kind, amount_fcfa, method, tx_ref, proof_url, declared_by) on public.payments to authenticated;
+grant select, insert, update, delete on public.order_items to authenticated;
+grant select, insert, update, delete on public.deliveries to authenticated;
+grant select, insert, update, delete on public.payments to authenticated;
 
 revoke all on function public.create_profile_for_new_user() from public, anon, authenticated;
 revoke all on function public.is_admin() from public, anon;
+revoke all on function public.protect_profile_admin_fields() from public, anon, authenticated;
 revoke all on function public.is_active_role(public.user_role) from public, anon;
 revoke all on function public.is_active_producer(uuid) from public, anon;
 revoke all on function public.can_view_order(uuid) from public, anon;

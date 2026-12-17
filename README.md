@@ -28,6 +28,9 @@ L’application est disponible sur <http://localhost:3000>.
 2. Dans **Authentication → Providers → Email**, désactivez la confirmation d’adresse e-mail.
 3. Créez les comptes depuis l’application. Les rôles producteur et livreur nécessitent une activation par l’administration.
 4. Le rôle admin doit être attribué manuellement dans la base ; il ne peut pas être choisi à l’inscription.
+5. Un compte admin actif peut consulter, créer, modifier et supprimer les données des tables de l’application. Les mots de passe et les secrets Supabase restent hors de son accès.
+
+Pour appliquer ces droits à une installation existante, exécutez [`supabase/admin_full_access.sql`](./supabase/admin_full_access.sql) dans le SQL Editor Supabase.
 
 N’ajoutez jamais de clé `service_role` ou de fichier `.env.local` au dépôt. La clé publishable configurée par l’application est destinée au client ; les règles d’accès sont appliquées avec RLS.
 

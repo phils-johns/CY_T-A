@@ -831,6 +831,9 @@ button { cursor: pointer; }
   font-size: 10px;
   font-weight: 700;
 }
+.admin-validation-action { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.admin-validation-action .form-message { max-width: 180px; margin: 0; }
+.admin-validation-action button:disabled { cursor: not-allowed; opacity: .58; }
 .payment-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
 .payment-details { display: flex; flex-direction: column; gap: 5px; }
 .payment-details strong { font-size: 11px; }
