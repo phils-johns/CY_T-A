@@ -1,0 +1,42 @@
+# CY-TRADE AFRICA
+
+Application Next.js pour mettre en relation les commerçants, producteurs et livreurs au Togo.
+
+## Pré-requis
+
+- Node.js 20.9 ou supérieur
+- Un projet Supabase
+
+## Installation locale
+
+```bash
+npm ci
+cp .env.example .env.local
+```
+
+Renseignez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans `.env.local`, puis démarrez l’application :
+
+```bash
+npm run dev
+```
+
+L’application est disponible sur <http://localhost:3000>.
+
+## Préparer Supabase
+
+1. Exécutez [`supabase/schema.sql`](./supabase/schema.sql) dans le SQL Editor de votre projet Supabase.
+2. Dans **Authentication → Providers → Email**, désactivez la confirmation d’adresse e-mail.
+3. Créez les comptes depuis l’application. Les rôles producteur et livreur nécessitent une activation par l’administration.
+4. Le rôle admin doit être attribué manuellement dans la base ; il ne peut pas être choisi à l’inscription.
+
+N’ajoutez jamais de clé `service_role` ou de fichier `.env.local` au dépôt. La clé publishable configurée par l’application est destinée au client ; les règles d’accès sont appliquées avec RLS.
+
+## Vérifications et production
+
+```bash
+npm run typecheck
+npm run build
+npm start
+```
+
+Voir [`PROJECT.md`](./PROJECT.md) pour le périmètre fonctionnel et les règles métier du projet.
