@@ -1,13 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
 
 :root {
   --orange: #ff6a00;
   --orange-dark: #e65f00;
   --orange-pale: #fff3ea;
   --text: #111111;
-  --muted: #6b6b6b;
-  --surface: #f7f7f7;
-  --border: #eaeaea;
+  --muted: #46545d;
+  --page-background: #e5eaed;
+  --surface: #edf1f3;
+  --card-surface: rgba(249, 251, 252, .86);
+  --border: #cbd4d8;
 }
 
 * { box-sizing: border-box; }
@@ -16,8 +18,12 @@ html, body {
   margin: 0;
   min-height: 100%;
   font-family: Inter, Arial, sans-serif;
+  font-weight: 700;
   color: var(--text);
-  background: #f1f1f1;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(111, 139, 151, .16), transparent 34%),
+    radial-gradient(ellipse at 88% 84%, rgba(255, 106, 0, .06), transparent 30%),
+    var(--page-background);
 }
 
 button, input { font: inherit; }
@@ -25,7 +31,7 @@ button { cursor: pointer; }
 
 .app-shell {
   min-height: 100vh;
-  background: #fff;
+  background: var(--page-background);
 }
 
 .auth-screen {
@@ -36,7 +42,8 @@ button { cursor: pointer; }
   padding: max(36px, env(safe-area-inset-top)) 20px 28px;
   background:
     radial-gradient(circle at 85% 15%, rgba(255,106,0,.09), transparent 24%),
-    linear-gradient(180deg, #fff 0%, #fff 65%, #fff8f2 100%);
+    radial-gradient(circle at 12% 80%, rgba(91, 120, 134, .16), transparent 32%),
+    linear-gradient(180deg, #e8edef 0%, #e1e7ea 65%, #e8e8e5 100%);
 }
 
 .auth-brand {
@@ -50,7 +57,9 @@ button { cursor: pointer; }
   width: min(430px, 100%);
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: rgba(255,255,255,.92);
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   box-shadow: 0 18px 50px rgba(36,24,14,.07);
   padding: 30px 24px 22px;
 }
@@ -111,7 +120,7 @@ button { cursor: pointer; }
   padding: 0 14px;
   color: var(--text);
 }
-.phone-field input::placeholder, .pin-field input::placeholder { color: #aaa; }
+.phone-field input::placeholder, .pin-field input::placeholder { color: #59666d; }
 .eye-button {
   width: 48px;
   height: 48px;
@@ -176,7 +185,7 @@ button { cursor: pointer; }
   color: var(--text);
 }
 .form-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,106,0,.08); }
-.form-input::placeholder { color: #aaa; }
+.form-input::placeholder { color: #59666d; }
 .role-picker {
   display: flex;
   flex-direction: column;
@@ -219,7 +228,7 @@ button { cursor: pointer; }
 }
 .role-option > span:last-child { display: flex; flex-direction: column; gap: 3px; }
 .role-option strong { font-size: 12px; }
-.role-option small { color: var(--muted); font-size: 10px; font-weight: 400; }
+.role-option small { color: var(--muted); font-size: 10px; font-weight: 700; }
 .registration-note {
   margin: 12px 0 0;
   color: var(--muted);
@@ -249,7 +258,10 @@ button { cursor: pointer; }
 
 .dashboard {
   min-height: 100vh;
-  background: #fafafa;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(111, 139, 151, .15), transparent 32%),
+    radial-gradient(ellipse at 90% 72%, rgba(255, 106, 0, .05), transparent 30%),
+    var(--page-background);
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
 }
 .topbar {
@@ -258,8 +270,10 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   padding: 14px max(20px, calc((100vw - 680px)/2)) 10px;
-  background: #fff;
-  border-bottom: 1px solid rgba(234,234,234,.7);
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
 }
 .topbar-logo { width: min(170px, 48vw); height: 38px; object-fit: contain; object-position: left center; }
 .notification-button {
@@ -417,7 +431,7 @@ button { cursor: pointer; }
   display: grid;
   place-items: center;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   margin-right: 10px;
 }
 .delivery-person > div:nth-child(2) { display: flex; flex-direction: column; flex: 1; gap: 3px; }
@@ -454,7 +468,7 @@ button { cursor: pointer; }
   color: #4a7045;
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 700;
   margin-right: 10px;
 }
 .product-mark-orange { background: #fff0e4; color: #ba5a13; }
@@ -485,7 +499,7 @@ button { cursor: pointer; }
 .dock-item {
   border: 0;
   background: transparent;
-  color: #777;
+  color: var(--muted);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -493,7 +507,7 @@ button { cursor: pointer; }
   gap: 4px;
   border-radius: 20px;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .dock-item svg {
   width: 21px;
@@ -562,7 +576,7 @@ button { cursor: pointer; }
   border-radius: 11px;
   background: var(--orange-pale);
   color: var(--orange);
-  font-weight: 800;
+  font-weight: 700;
 }
 .summary-icon-light { background: #f3f3f3; color: #555; }
 .driver-summary-card div { display: flex; flex-direction: column; gap: 5px; }
@@ -721,7 +735,7 @@ button { cursor: pointer; }
   border-radius: 11px;
   background: #eaf3e8;
   color: #4a7045;
-  font-weight: 800;
+  font-weight: 700;
 }
 .stock-symbol-light { background: #fff0e4; color: #ba5a13; }
 .stock-details { display: flex; flex-direction: column; flex: 1; gap: 5px; }
@@ -742,7 +756,7 @@ button { cursor: pointer; }
 .admin-label {
   color: var(--orange);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .08em;
 }
 .exit-preview {
@@ -753,7 +767,7 @@ button { cursor: pointer; }
   background: #fff;
   color: var(--muted);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .exit-preview:active { color: var(--orange); border-color: var(--orange); }
 .preview-warning {
@@ -802,7 +816,7 @@ button { cursor: pointer; }
   gap: 5px;
   padding: 11px 9px;
 }
-.admin-table-head { color: var(--muted); background: #fafafa; font-size: 9px; }
+.admin-table-head { color: var(--muted); background: var(--surface); font-size: 9px; }
 .admin-table-row { border-top: 1px solid #f0f0f0; font-size: 10px; }
 .admin-table-row > strong { font-size: 10px; }
 .admin-table-row .status-badge { height: 21px; padding: 0 6px; font-size: 8px; }
@@ -896,7 +910,7 @@ button { cursor: pointer; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (min-width: 760px) {
-  .app-shell { background: #f4f4f4; }
+  .app-shell { background: var(--page-background); }
   .auth-screen { justify-content: flex-start; }
   .auth-card { margin-top: 0; }
   .dashboard { max-width: 760px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,.06); }
@@ -912,4 +926,37 @@ button { cursor: pointer; }
   .summary-icon { width: 30px; height: 30px; flex-basis: 30px; }
   .driver-summary-card strong { font-size: 12px; }
   .admin-table-head, .admin-table-row { grid-template-columns: 1fr .55fr 1.05fr; padding-left: 7px; padding-right: 7px; }
+}
+
+.auth-card,
+.phone-field,
+.form-input,
+.role-option,
+.preview-button,
+.topbar,
+.notification-button,
+.order-card,
+.timeline-step > span,
+.delivery-person a,
+.call-button,
+.compact-order,
+.dock,
+.outline-button,
+.supplier-request,
+.driver-summary-card,
+.driver-trip-card,
+.available-trip,
+.payment-card,
+.settings-card,
+.stock-item,
+.stock-toggle,
+.exit-preview,
+.stat-card,
+.admin-table,
+.admin-list-card,
+.dashboard-error,
+.empty-state {
+  background: var(--card-surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
