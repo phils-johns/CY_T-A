@@ -1075,7 +1075,7 @@ button { cursor: pointer; }
   color: var(--rent-ink);
   background: var(--rent-paper);
   font-family: Arial, Helvetica, sans-serif;
-  font-weight: 400;
+  font-weight: 700;
 }
 .rent-page a { color: inherit; text-decoration: none; }
 .rent-header {
@@ -1093,7 +1093,7 @@ button { cursor: pointer; }
   font-weight: 700;
   letter-spacing: -1.6px;
 }
-.rent-wordmark span { font-weight: 400; }
+.rent-wordmark span { font-weight: 700; }
 .rent-wordmark i { color: var(--rent-accent); font-style: normal; }
 .rent-desktop-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 58px); }
 .rent-desktop-nav > a { color: #525c56; font-size: 12px; }
@@ -1127,11 +1127,11 @@ button { cursor: pointer; }
   margin: 25px 0 20px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(46px, 5vw, 72px);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -2.7px;
 }
-.rent-hero h1 em, .rent-contact h2 em { color: var(--rent-accent); font-weight: 400; }
+.rent-hero h1 em, .rent-contact h2 em { color: var(--rent-accent); font-weight: 700; }
 .rent-hero-copy > p {
   width: min(410px, 100%);
   margin: 0;
@@ -1194,7 +1194,7 @@ button { cursor: pointer; }
   margin: 13px 0 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(30px, 3.2vw, 43px);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -1.3px;
 }
 .rent-all-link { display: inline-flex; align-items: center; gap: 9px; padding-bottom: 5px; font-size: 10px; font-weight: 700; }
@@ -1204,9 +1204,8 @@ button { cursor: pointer; }
 .rent-listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .rent-listing-card { min-width: 0; background: #fff; }
 .rent-listing-photo { position: relative; height: 234px; display: block; overflow: hidden; }
-.rent-photo-garden { background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=950&q=82"); }
-.rent-photo-city { background-image: url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=950&q=82"); }
-.rent-photo-coast { background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=950&q=82"); }
+.rent-listing-image { object-fit: cover; object-position: center; transition: transform .35s; }
+.rent-listing-photo:hover .rent-listing-image { transform: scale(1.035); }
 .rent-listing-tag { position: absolute; left: 13px; top: 13px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; background: rgba(255,255,255,.95); color: var(--rent-ink); font-size: 9px; }
 .rent-listing-tag > span { width: 6px; height: 6px; border-radius: 50%; background: var(--rent-accent); }
 .rent-photo-arrow { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; display: grid; place-items: center; color: var(--rent-ink); background: #fff; transition: background .2s, color .2s; }
@@ -1214,11 +1213,12 @@ button { cursor: pointer; }
 .rent-listing-details { padding: 18px 17px 16px; }
 .rent-listing-location { display: flex; align-items: center; gap: 5px; color: var(--rent-muted); font-size: 10px; }
 .rent-listing-location svg { color: var(--rent-accent); }
-.rent-listing-details h3 { margin: 9px 0 19px; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; }
+.rent-listing-details h3 { margin: 9px 0 19px; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 700; }
+.rent-listing-description { display: -webkit-box; min-height: 3.6em; margin: -10px 0 14px; overflow: hidden; color: var(--rent-muted); font-size: 10px; line-height: 1.8; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .rent-listing-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 13px; border-top: 1px solid rgba(29,41,37,.1); }
-.rent-room-count { display: inline-flex; align-items: center; gap: 6px; color: var(--rent-muted); font-size: 10px; }
-.rent-room-count svg { color: var(--rent-accent); }
-.rent-price strong { font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-weight: 400; }
+.rent-listing-contact { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #fff !important; background: var(--rent-ink); font-size: 9px; white-space: nowrap; }
+.rent-listing-contact:hover { background: var(--rent-accent-dark); }
+.rent-price strong { font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-weight: 700; }
 .rent-price small { color: var(--rent-muted); font-size: 9px; }
 .rent-listing-note { margin: 17px 0 0; color: var(--rent-muted); font-size: 9px; line-height: 1.6; }
 .rent-approach { width: min(1320px, 100%); margin: 0 auto; padding: 78px 0 84px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 9%; border-top: 1px solid rgba(29,41,37,.1); }
@@ -1232,7 +1232,7 @@ button { cursor: pointer; }
 .rent-contact { position: relative; width: min(1320px, 100%); min-height: 245px; margin: 0 auto; padding: 42px 6%; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; color: #fff; background: #26342e; }
 .rent-contact .rent-overline { color: #e3aa92; }
 .rent-contact .rent-overline > span { background: #e3aa92; }
-.rent-contact h2 { position: relative; z-index: 1; margin: 16px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(33px, 4vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -1.3px; }
+.rent-contact h2 { position: relative; z-index: 1; margin: 16px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(33px, 4vw, 48px); font-weight: 700; line-height: 1.08; letter-spacing: -1.3px; }
 .rent-contact h2 em { color: #e3aa92; }
 .rent-contact-button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px; padding: 15px 19px; color: var(--rent-ink) !important; background: #fff; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .rent-contact-button svg { color: var(--rent-accent); }
@@ -1240,6 +1240,10 @@ button { cursor: pointer; }
 .rent-footer { width: min(1320px, 100%); min-height: 88px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .rent-footer .rent-wordmark { font-size: 22px; }
 .rent-footer > span, .rent-footer > small { color: var(--rent-muted); font-size: 9px; }
+.rent-footer > small a { margin-left: 12px; color: var(--rent-muted); }
+.rent-listings-empty, .rent-listings-error { padding: 22px; color: var(--rent-muted); background: #fff; font-size: 12px; line-height: 1.7; }
+.rent-listings-empty a { color: var(--rent-accent-dark); text-decoration: underline; }
+.rent-listings-error { color: #8a3c00; background: #fff3ea; }
 .rent-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; width: min(540px, calc(100% - 24px)); min-height: 65px; padding: 8px; border: 1px solid rgba(255,255,255,.8); border-radius: 22px; background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 9px 32px rgba(29,41,37,.15); }
 .rent-dock-link { min-height: 45px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 15px; color: #626d66 !important; font-size: 10px; white-space: nowrap; }
 .rent-dock-current { color: var(--rent-accent-dark) !important; background: #f5ece6; }
@@ -1247,6 +1251,46 @@ button { cursor: pointer; }
 .rent-dock-trade { min-height: 45px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-left: 1px solid rgba(29,41,37,.1); color: var(--rent-ink) !important; font-size: 9px; font-weight: 700; white-space: nowrap; }
 .rent-dock-trade > span:first-child { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #111; font-size: 8px; }
 .rent-dock-trade svg { color: var(--rent-accent); }
+.rent-admin-dashboard-link { min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid var(--orange); border-radius: 11px; color: var(--orange); background: #fff; font-size: 13px; }
+.rent-admin { --rent-ink: #1d2925; --rent-muted: #727c75; --rent-accent: #bb684d; --rent-paper: #f7f6f1; min-height: 100vh; padding: 0 20px 60px; color: var(--rent-ink); background: var(--rent-paper); font-family: Arial, Helvetica, sans-serif; }
+.rent-admin-header, .rent-admin-intro, .rent-admin-panel, .rent-admin-list { width: min(780px, 100%); margin-right: auto; margin-left: auto; }
+.rent-admin-header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(29,41,37,.1); }
+.rent-admin-header .rent-wordmark { color: var(--rent-ink); text-decoration: none; }
+.rent-admin-public-link { color: var(--rent-accent-dark); font-size: 12px; text-decoration: none; }
+.rent-admin-intro { padding: 40px 0 24px; }
+.rent-admin-intro h1 { margin: 12px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 6vw, 44px); }
+.rent-admin-intro p { max-width: 560px; color: var(--rent-muted); font-size: 13px; line-height: 1.7; }
+.rent-admin-panel { padding: 24px; border: 1px solid rgba(29,41,37,.1); background: #fff; }
+.rent-admin-panel h1, .rent-admin-panel h2 { margin-top: 0; }
+.rent-admin-panel > p { color: var(--rent-muted); line-height: 1.6; }
+.rent-admin-panel > a { display: inline-flex; margin-top: 12px; color: var(--rent-accent-dark); }
+.rent-admin-panel-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
+.rent-admin-icon { width: 42px; height: 42px; display: grid; place-items: center; color: var(--rent-accent); background: #f5ece6; }
+.rent-admin-panel-heading h2 { margin: 0 0 5px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; }
+.rent-admin-panel-heading p { margin: 0; color: var(--rent-muted); font-size: 11px; }
+.rent-admin-form { display: grid; gap: 15px; }
+.rent-admin-form > label, .rent-admin-form-row > label { display: grid; gap: 7px; color: var(--rent-ink); font-size: 12px; font-weight: 700; }
+.rent-admin-form input, .rent-admin-form textarea { width: 100%; min-height: 46px; padding: 12px; border: 1px solid #dce0dc; border-radius: 4px; outline: 0; color: var(--rent-ink); background: #fff; font: 400 13px Arial, Helvetica, sans-serif; }
+.rent-admin-form input:focus, .rent-admin-form textarea:focus { border-color: var(--rent-accent); box-shadow: 0 0 0 3px rgba(187,104,77,.12); }
+.rent-admin-form textarea { min-height: 100px; resize: vertical; }
+.rent-admin-form input[type="file"] { padding: 8px; font-size: 11px; }
+.rent-admin-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rent-admin-submit { min-height: 49px; border: 0; border-radius: 4px; color: #fff; background: var(--rent-ink); font-size: 12px; font-weight: 700; }
+.rent-admin-submit:disabled, .rent-admin-delete:disabled { cursor: wait; opacity: .6; }
+.rent-admin-message, .rent-admin-success { margin: 0; padding: 12px; font-size: 12px; line-height: 1.6; }
+.rent-admin-message { color: #8a3c00; background: #fff3ea; }
+.rent-admin-success { color: #245b40; background: #edf7f0; }
+.rent-admin-list { margin-top: 30px; }
+.rent-admin-list-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+.rent-admin-list-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; }
+.rent-admin-list-heading > span { min-width: 24px; padding: 4px 7px; border-radius: 12px; color: var(--rent-accent-dark); background: #f0e5df; text-align: center; font-size: 10px; }
+.rent-admin-empty { padding: 20px; color: var(--rent-muted); background: #fff; font-size: 12px; }
+.rent-admin-listing { display: flex; align-items: center; gap: 14px; padding: 12px; margin-top: 9px; background: #fff; }
+.rent-admin-listing > img { width: 82px; height: 70px; flex: 0 0 auto; object-fit: cover; }
+.rent-admin-listing-info { min-width: 0; flex: 1; display: grid; gap: 5px; }
+.rent-admin-listing-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.rent-admin-listing-info span, .rent-admin-listing-info small { color: var(--rent-muted); font-size: 10px; }
+.rent-admin-delete { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ead6cf; color: #8e4535; background: #fff; font-size: 10px; white-space: nowrap; }
 @media (min-width: 1500px) {
   .rent-page { padding-left: max(6.2%, calc((100% - 1500px)/2)); padding-right: max(6.2%, calc((100% - 1500px)/2)); }
 }
@@ -1288,12 +1332,12 @@ button { cursor: pointer; }
   .rent-listing-card { display: grid; grid-template-columns: .9fr 1.1fr; }
   .rent-listing-photo { height: 100%; min-height: 160px; }
   .rent-listing-details { padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; }
-  .rent-listing-details h3 { margin: 8px 0 17px; font-size: 16px; }
+  .rent-listing-details h3 { margin: 8px 0 10px; font-size: 16px; }
   .rent-listing-location { font-size: 9px; }
-  .rent-room-count { font-size: 9px; }
   .rent-price strong { font-size: 12px; }
   .rent-price small { font-size: 8px; }
   .rent-listing-bottom { gap: 5px; }
+  .rent-listing-contact { min-height: 34px; padding: 0 7px; font-size: 8px; }
   .rent-listing-note { font-size: 8px; }
   .rent-approach { grid-template-columns: 1fr; gap: 27px; padding: 57px 0; }
   .rent-approach-image { min-height: 270px; }
@@ -1311,6 +1355,15 @@ button { cursor: pointer; }
   .rent-dock-trade { min-height: 42px; padding: 0 8px; gap: 4px; font-size: 8px; }
   .rent-dock-trade > span:first-child { width: 21px; height: 21px; font-size: 7px; }
   .rent-dock-trade svg { width: 12px; }
+  .rent-admin-panel { padding: 18px 14px; }
+  .rent-admin-form-row { grid-template-columns: 1fr; }
+  .rent-admin-listing { gap: 8px; padding: 9px; }
+  .rent-admin-listing > img { width: 58px; height: 60px; }
+  .rent-admin-delete { min-height: 36px; padding: 0 7px; font-size: 0; }
+  .rent-admin-delete svg { width: 17px; height: 17px; }
+  .rent-admin-listing-info strong { font-size: 10px; }
+  .rent-admin-listing-info span, .rent-admin-listing-info small { font-size: 9px; }
+  .rent-footer > small a { margin-left: 5px; }
 }
 
 .auth-card,

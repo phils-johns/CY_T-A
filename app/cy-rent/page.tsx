@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BedDouble,
   Building2,
   Check,
   MapPin,
@@ -11,40 +11,29 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
+import { createClient } from "../../lib/supabase/server";
+import type { Database } from "../../types/database";
 
 export const metadata: Metadata = {
   title: "CY-rent | Trouvez votre appartement à Lomé",
   description: "Des appartements sélectionnés avec soin pour votre prochain chez-vous à Lomé.",
 };
 
-const apartments = [
-  {
-    name: "Le calme des jardins",
-    area: "Agoè · Lomé",
-    rooms: "2 chambres",
-    price: "180 000",
-    tag: "Coup de cœur",
-    className: "rent-photo-garden",
-  },
-  {
-    name: "Lumière sur la ville",
-    area: "Tokoin · Lomé",
-    rooms: "3 chambres",
-    price: "250 000",
-    tag: "Disponible",
-    className: "rent-photo-city",
-  },
-  {
-    name: "Douceur du bord de mer",
-    area: "Bè · Lomé",
-    rooms: "2 chambres",
-    price: "210 000",
-    tag: "Nouveau",
-    className: "rent-photo-coast",
-  },
-];
+type RentListing = Database["public"]["Tables"]["cy_rent_listings"]["Row"];
 
-export default function CyRentPage() {
+function whatsappUrl(message: string) {
+  return `https://wa.me/22879905677?text=${encodeURIComponent(message)}`;
+}
+
+export default async function CyRentPage() {
+  const supabase = await createClient();
+  const { data: listings, error: listingsError } = await supabase
+    .from("cy_rent_listings")
+    .select("*")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+  const apartments: RentListing[] = listings ?? [];
+
   return (
     <main className="rent-page">
       <header className="rent-header">
@@ -54,7 +43,7 @@ export default function CyRentPage() {
         <nav className="rent-desktop-nav" aria-label="Navigation principale">
           <a href="#logements">Nos logements</a>
           <a href="#engagements">Notre accompagnement</a>
-          <a className="rent-contact-link" href="#contact">Parlons de votre projet <ArrowUpRight size={16} /></a>
+          <a className="rent-contact-link" href={whatsappUrl("Bonjour, je cherche un appartement avec CY-rent.")} target="_blank" rel="noopener noreferrer">Parlons de votre projet <ArrowUpRight size={16} /></a>
         </nav>
         <a className="rent-mobile-contact" href="#logements" aria-label="Découvrir les logements">
           <ArrowUpRight size={19} />
@@ -102,25 +91,57 @@ export default function CyRentPage() {
           <span><SlidersHorizontal size={16} /> Sélectionnés avec soin</span>
         </div>
 
+        {listingsError && (
+          <p className="rent-listings-error" role="alert">
+            Les logements n’ont pas pu être chargés. Vérifiez la configuration Supabase et le script CY-rent.
+          </p>
+        )}
+        {!listingsError && apartments.length === 0 && (
+          <p className="rent-listings-empty">
+            Aucun logement n’est publié pour le moment. <a href={whatsappUrl("Bonjour, je souhaite être informé(e) des logements disponibles.")} target="_blank" rel="noopener noreferrer">Écrivez-nous sur WhatsApp.</a>
+          </p>
+        )}
         <div className="rent-listing-grid">
           {apartments.map((apartment) => (
-            <article className="rent-listing-card" key={apartment.name}>
-              <a className={`rent-listing-photo ${apartment.className}`} href="#contact" aria-label={`En savoir plus sur ${apartment.name}`}>
-                <span className="rent-listing-tag"><span />{apartment.tag}</span>
+            <article className="rent-listing-card" key={apartment.id}>
+              <a
+                className="rent-listing-photo"
+                href={whatsappUrl(`Bonjour, je suis intéressé(e) par « ${apartment.title} » à ${apartment.location}, proposé à ${new Intl.NumberFormat("fr-FR").format(apartment.price_fcfa)} F par mois.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Contacter CY-rent sur WhatsApp au sujet de ${apartment.title}`}
+              >
+                <Image
+                  className="rent-listing-image"
+                  src={apartment.image_url}
+                  alt={apartment.title}
+                  fill
+                  sizes="(max-width: 640px) 45vw, (max-width: 900px) 30vw, 420px"
+                  unoptimized
+                />
+                <span className="rent-listing-tag"><span />Disponible</span>
                 <span className="rent-photo-arrow"><ArrowUpRight size={18} /></span>
               </a>
               <div className="rent-listing-details">
-                <div className="rent-listing-location"><MapPin size={14} />{apartment.area}</div>
-                <h3>{apartment.name}</h3>
+                <div className="rent-listing-location"><MapPin size={14} />{apartment.location}</div>
+                <h3>{apartment.title}</h3>
+                <p className="rent-listing-description">{apartment.description}</p>
                 <div className="rent-listing-bottom">
-                  <span className="rent-room-count"><BedDouble size={16} />{apartment.rooms}</span>
-                  <span className="rent-price"><strong>{apartment.price}</strong> <small>F / mois</small></span>
+                  <a
+                    className="rent-listing-contact"
+                    href={whatsappUrl(`Bonjour, je souhaite organiser une visite pour « ${apartment.title} » à ${apartment.location}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Demander une visite <ArrowUpRight size={15} />
+                  </a>
+                  <span className="rent-price"><strong>{new Intl.NumberFormat("fr-FR").format(apartment.price_fcfa)}</strong> <small>F / mois</small></span>
                 </div>
               </div>
             </article>
           ))}
         </div>
-        <p className="rent-listing-note">Ces logements sont présentés à titre indicatif. Contactez-nous pour connaître les disponibilités et organiser une visite.</p>
+        <p className="rent-listing-note">Contactez CY-rent sur WhatsApp pour vérifier la disponibilité et organiser une visite.</p>
       </section>
 
       <section className="rent-approach" id="engagements">
@@ -134,7 +155,7 @@ export default function CyRentPage() {
             <li><span><Check size={15} /></span> Des visites organisées selon vos disponibilités</li>
             <li><span><Check size={15} /></span> Un accompagnement à chaque étape</li>
           </ul>
-          <a className="rent-primary-button" href="#contact">Parlons de votre recherche <ArrowRight size={18} /></a>
+          <a className="rent-primary-button" href={whatsappUrl("Bonjour, je recherche un appartement avec CY-rent.")} target="_blank" rel="noopener noreferrer">Parlons de votre recherche <ArrowRight size={18} /></a>
         </div>
       </section>
 
@@ -143,14 +164,14 @@ export default function CyRentPage() {
           <span className="rent-overline">Il y a un endroit pour vous</span>
           <h2>Votre prochain chapitre<br /><em>commence ici.</em></h2>
         </div>
-        <a className="rent-contact-button" href="#logements">Découvrir les logements <ArrowUpRight size={18} /></a>
+        <a className="rent-contact-button" href={whatsappUrl("Bonjour, je souhaite en savoir plus sur les logements CY-rent.")} target="_blank" rel="noopener noreferrer">Écrivez-nous sur WhatsApp <ArrowUpRight size={18} /></a>
         <span className="rent-contact-decoration" aria-hidden="true">CY</span>
       </section>
 
       <footer className="rent-footer">
         <a className="rent-wordmark" href="#accueil" aria-label="CY-rent, accueil">CY<span>-rent</span><i>.</i></a>
         <span>Des clés pour vous sentir chez vous.</span>
-        <small>© {new Date().getFullYear()} CY-rent</small>
+        <small>© {new Date().getFullYear()} CY-rent <a href="/cy-rent/admin">Administration</a></small>
       </footer>
 
       <nav className="rent-dock" aria-label="Navigation rapide">

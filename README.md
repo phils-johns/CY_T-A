@@ -34,6 +34,8 @@ Pour appliquer ces droits à une installation existante, exécutez [`supabase/ad
 
 Pour activer la création des commandes, l’annulation sécurisée, l’accès relais et le retour à l’état « commission due » après rejet, exécutez ensuite [`supabase/workflow_features.sql`](./supabase/workflow_features.sql) dans le SQL Editor Supabase. Ce script doit être appliqué une fois au projet distant après `schema.sql`.
 
+Pour activer les annonces de la page CY-rent, exécutez [`supabase/cy_rent.sql`](./supabase/cy_rent.sql) dans le SQL Editor Supabase après `schema.sql`. Les visiteurs peuvent lire les logements publiés ; seul un compte administrateur actif peut ajouter ou supprimer des annonces et téléverser des photos. Le tableau de bord est disponible sur `/cy-rent/admin` et depuis le tableau de bord admin CY-TRADE.
+
 La création de comptes par admin/relais et la réinitialisation de PIN nécessitent `SUPABASE_SERVICE_ROLE_KEY` dans l’environnement serveur (`.env.local` et les variables Vercel). Cette clé n’est utilisée que dans les Server Actions et ne doit jamais être préfixée par `NEXT_PUBLIC_` ni envoyée au navigateur.
 
 N’ajoutez jamais une vraie clé `service_role` ou un fichier `.env.local` au dépôt. La clé publishable configurée par l’application est destinée au client ; les accès ordinaires restent contrôlés par RLS.

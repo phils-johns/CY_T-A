@@ -29,6 +29,17 @@ export interface Database {
         created_at: string;
       }>;
       settings: Table<{ key: string; value: string }>;
+      cy_rent_listings: Table<{
+        id: string;
+        title: string;
+        description: string;
+        location: string;
+        price_fcfa: number;
+        image_url: string;
+        image_path: string;
+        is_published: boolean;
+        created_at: string;
+      }>;
       stock_items: Table<{
         id: string;
         producer_id: string;

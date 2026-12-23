@@ -268,6 +268,10 @@ export default async function RoleDashboard({
               <div className="section-heading"><h2>Réglages de la plateforme</h2></div>
               <SettingsEditor settings={adminSettings} />
             </section>
+            <section className="section-block">
+              <div className="section-heading"><h2>CY-rent</h2></div>
+              <a className="rent-admin-dashboard-link" href="/cy-rent/admin">Gérer les annonces de logements ↗</a>
+            </section>
           </>
         ) : profile.role === "boutique" ? (
           <>
