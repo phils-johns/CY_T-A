@@ -20,7 +20,7 @@ export function SignOutButton() {
         return;
       }
 
-      router.replace("/");
+      router.replace("/cy-trade");
       router.refresh();
     } catch {
       setErrorMessage("La déconnexion a échoué. Vérifiez votre connexion puis réessayez.");

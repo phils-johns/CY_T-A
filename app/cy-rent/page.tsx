@@ -178,7 +178,7 @@ export default async function CyRentPage() {
         <a className="rent-dock-link rent-dock-current" href="#accueil"><span className="rent-dock-dot" />Accueil</a>
         <a className="rent-dock-link" href="#logements">Logements</a>
         <a className="rent-dock-link" href="#engagements">L’agence</a>
-        <a className="rent-dock-trade" href="/" aria-label="Aller à CY-TRADE AFRICA"><span>CY</span><span>CY-TRADE</span><ArrowUpRight size={14} /></a>
+        <a className="rent-dock-trade" href="/cy-trade" aria-label="Aller à CY-TRADE AFRICA"><span>CY</span><span>CY-TRADE</span><ArrowUpRight size={14} /></a>
       </nav>
     </main>
   );

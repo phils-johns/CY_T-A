@@ -63,7 +63,7 @@ export default async function RoleDashboard({
   if (authError && authError.name !== "AuthSessionMissingError") {
     return <main className="dashboard-error">Connexion à Supabase impossible. Réessayez.</main>;
   }
-  if (!authData.user) redirect("/");
+  if (!authData.user) redirect("/cy-trade");
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
@@ -80,7 +80,7 @@ export default async function RoleDashboard({
       </main>
     );
   }
-  if (!profile || !isUserRole(profile.role)) redirect("/");
+  if (!profile || !isUserRole(profile.role)) redirect("/cy-trade");
   if (profile.role !== requestedRole) redirect(rolePaths[profile.role]);
 
   if (profile.must_change_pin) {

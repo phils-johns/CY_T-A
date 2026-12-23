@@ -3,8 +3,8 @@ import "../styles.css";
 import { PwaControls } from "./pwa-controls";
 
 export const metadata: Metadata = {
-  title: "CY-TRADE AFRICA",
-  description: "Approvisionnement direct entre commerçants et producteurs.",
+  title: "CY-BUSINESS | Des services utiles, des liens qui comptent",
+  description: "Découvrez les services CY-BUSINESS : CY-TRADE AFRICA et CY-rent.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icons/icon-192.png",

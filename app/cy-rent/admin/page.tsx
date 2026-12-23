@@ -24,7 +24,7 @@ export default async function CyRentAdminPage() {
       </main>
     );
   }
-  if (!authData.user) redirect("/");
+  if (!authData.user) redirect("/cy-trade");
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")

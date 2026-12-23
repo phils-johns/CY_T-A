@@ -1,6 +1,6 @@
-# CY-TRADE AFRICA
+# CY-BUSINESS
 
-Application Next.js pour mettre en relation les commerçants, producteurs et livreurs au Togo.
+Application Next.js regroupant la vitrine CY-BUSINESS, la plateforme CY-TRADE AFRICA (mise en relation des commerçants, producteurs et livreurs) et l’agence CY-rent.
 
 ## Pré-requis
 

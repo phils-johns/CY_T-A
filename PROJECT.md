@@ -87,9 +87,10 @@ SUPABASE_SERVICE_ROLE_KEY=   # SERVEUR UNIQUEMENT, jamais exposée au client
 
 ### Structure des routes (une seule app, espaces par rôle)
 ```
-/                  → redirection selon le rôle
-/connexion         → numéro + PIN
-/inscription       → choix du rôle, numéro, nom, ville, PIN
+/                  → vitrine CY-BUSINESS et redirection vers ses services
+/cy-trade          → connexion / inscription CY-TRADE, numéro + PIN
+/cy-rent           → vitrine et logements CY-rent
+/cy-rent/admin     → gestion des logements (admin actif)
 /boutique/...      → accueil, nouvelle demande, mes commandes, profil
 /producteur/...    → demandes ouvertes, mes commandes, stock, commissions, profil
 /livreur/...       → courses disponibles, mes courses, gains, profil

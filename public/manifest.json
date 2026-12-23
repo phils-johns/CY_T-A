@@ -1,7 +1,7 @@
 {
-  "name": "CY-TRADE AFRICA",
-  "short_name": "CY-TRADE",
-  "description": "Approvisionnement direct entre commerçants et producteurs.",
+  "name": "CY-BUSINESS",
+  "short_name": "CY-BUSINESS",
+  "description": "Découvrez les services CY-BUSINESS : CY-TRADE AFRICA et CY-rent.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
