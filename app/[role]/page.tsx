@@ -88,7 +88,7 @@ export default async function RoleDashboard({
       <main className="dashboard">
         <header className="topbar">
           <div className="topbar-brand">
-            <Image src="/logo-cy-business.svg" alt="CY-BUSINESS" width={360} height={92} />
+            <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
             <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
           </div>
           <SignOutButton />
@@ -107,7 +107,7 @@ export default async function RoleDashboard({
       <main className="dashboard">
         <header className="topbar">
           <div className="topbar-brand">
-            <Image src="/logo-cy-business.svg" alt="CY-BUSINESS" width={360} height={92} />
+            <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
             <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
           </div>
           <SignOutButton />
@@ -236,7 +236,7 @@ export default async function RoleDashboard({
     <main className="dashboard">
       <header className="topbar">
         <div className="topbar-brand">
-          <Image src="/logo-cy-business.svg" alt="CY-BUSINESS" width={360} height={92} />
+          <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
           <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
         </div>
         <SignOutButton />
