@@ -1581,7 +1581,27 @@ button { cursor: pointer; }
   --business-muted: #6b6b6b;
   --business-accent: #ff6a00;
   --business-paper: #ffffff;
-  font-weight: 700;
+  position: relative;
+  isolation: isolate;
+  background-color: #fff;
+  background-image:
+    radial-gradient(ellipse at 18% 24%, rgba(255, 106, 0, .76), transparent 42%),
+    radial-gradient(ellipse at 89% 17%, rgba(17, 17, 17, .84), transparent 25%),
+    linear-gradient(118deg, #fff 0%, #fff 50%, #ff6a00 50%, #ff6a00 90%, #111 90%, #111 100%);
+  background-size: 155% 150%, 160% 155%, 220% 220%;
+  background-position: 0% 0%, 100% 0%, 0% 0%;
+  animation: business-background-drift 28s ease-in-out infinite alternate;
+}
+.business-page > * { position: relative; z-index: 1; }
+.business-page,
+.business-page * { font-weight: 700 !important; }
+@keyframes business-background-drift {
+  0% { background-position: 0% 0%, 100% 0%, 0% 0%; }
+  50% { background-position: 100% 70%, 0% 100%, 65% 45%; }
+  100% { background-position: 20% 100%, 85% 20%, 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .business-page { animation: none; }
 }
 .business-header { border-color: #eaeaea; }
 .business-hero h1,
