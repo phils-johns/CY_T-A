@@ -1,10 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
 
 :root {
-  --orange: #0f4c75;
-  --orange-dark: #08324a;
-  --orange-pale: #e8f3fa;
-  --text: #111111;
+  --brand-blue: #0f4c75;
+  --brand-blue-dark: #08324a;
+  --brand-blue-pale: #e8f3fa;
+  --brand-black: #111111;
+  --brand-ivory: #faf9f5;
+  --orange: var(--brand-blue);
+  --orange-dark: var(--brand-blue-dark);
+  --orange-pale: var(--brand-blue-pale);
+  --text: var(--brand-black);
   --muted: #46545d;
   --page-background: #eef5f9;
   --surface: #edf1f3;
@@ -28,6 +33,16 @@ html, body {
 
 button, input { font: inherit; }
 button { cursor: pointer; }
+
+::selection {
+  background: var(--brand-blue-pale);
+  color: var(--brand-blue-dark);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(15, 76, 117, .28);
+  outline-offset: 3px;
+}
 
 .app-shell {
   min-height: 100vh;
@@ -106,7 +121,17 @@ button { cursor: pointer; }
   border-radius: 18px;
 }
 
-.auth-brand img { width: 100%; height: auto; display: block; }
+.auth-brand img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.auth-brand img:first-child {
+  width: 62%;
+  margin: 0 auto 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eaeaea;
+}
 
 .auth-card {
   width: min(430px, 100%);
@@ -331,6 +356,19 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--border);
 }
 .topbar-logo { width: min(170px, 48vw); height: 38px; object-fit: contain; object-position: left center; }
+.topbar-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar-brand > img:first-child {
+  width: 76px;
+  height: 38px;
+  object-fit: contain;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
 .notification-button {
   position: relative;
   width: 44px;

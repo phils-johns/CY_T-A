@@ -163,6 +163,7 @@ export function AuthForm() {
   return (
     <main className="auth-screen">
       <div className="auth-brand">
+        <Image src="/logo-cy-business.svg" alt="CY-BUSINESS" width={360} height={92} priority />
         <Image src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} priority />
       </div>
 
