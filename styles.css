@@ -124,6 +124,22 @@ button { cursor: pointer; }
   display: block;
 }
 .auth-brand img:first-child { width: 100%; }
+.auth-brand {
+  text-align: center;
+}
+.auth-brand img:first-child {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 10px;
+  object-fit: cover;
+}
+.auth-brand-name {
+  display: block;
+  color: var(--brand-blue);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
 .auth-service-label {
   display: block;
   margin-top: 7px;
@@ -1847,9 +1863,26 @@ select {
 }
 
 .topbar-brand > img:first-child {
-  width: 104px;
-  height: 42px;
-  padding-right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.topbar-brand-name {
+  display: grid;
+  gap: 2px;
+}
+
+.topbar-brand-name strong {
+  color: #0f4c75;
+  font-size: 12px;
+}
+
+.topbar-brand-name small {
+  color: #425168;
+  font-size: 9px;
+  letter-spacing: .08em;
 }
 
 .topbar-logo {
@@ -1878,14 +1911,22 @@ select {
 .rent-wordmark {
   display: flex;
   align-items: center;
-  width: clamp(150px, 19vw, 220px);
+  gap: 9px;
+  width: auto;
   min-width: 0;
+  color: #0f4c75;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .rent-wordmark img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 8px;
+  object-fit: cover;
 }
 
 .rent-brand-service {
@@ -1947,14 +1988,35 @@ select {
 }
 
 .business-wordmark {
-  width: clamp(180px, 23vw, 260px);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: auto;
   min-width: 0;
 }
 
 .business-wordmark img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.business-brand-text {
+  color: #0f4c75;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.business-brand-text small {
+  display: block;
+  margin-top: 2px;
+  color: #425168;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .12em;
 }
 
 .business-header {
@@ -2030,20 +2092,29 @@ select {
 
 .cy-trade-return a img {
   display: block;
-  width: 120px;
-  height: 31px;
-  object-fit: contain;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.cy-trade-return a span {
+  color: #0f4c75;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 @media (max-width: 700px) {
-  .business-wordmark { width: min(200px, 62vw); }
-  .rent-wordmark { width: min(164px, 48vw); }
+  .business-wordmark { width: auto; }
+  .business-wordmark img { width: 44px; height: 44px; }
+  .business-brand-text { font-size: 13px; }
+  .rent-wordmark { width: auto; font-size: 12px; }
+  .rent-wordmark img { width: 38px; height: 38px; flex-basis: 38px; }
   .rent-brand { gap: 7px; }
   .rent-brand-service { padding: 4px 7px; font-size: 9px; }
-  .rent-footer .rent-wordmark { width: min(145px, 43vw); }
+  .rent-footer .rent-wordmark { width: auto; }
   .topbar-brand { gap: 7px; }
-  .topbar-brand > img:first-child { width: 82px; padding-right: 8px; }
-  .topbar-logo { width: min(125px, 34vw); }
+  .topbar-brand > img:first-child { width: 38px; height: 38px; flex-basis: 38px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

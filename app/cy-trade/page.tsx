@@ -14,7 +14,8 @@ export default function CyTradePage() {
     <>
       <nav className="cy-trade-return" aria-label="Autres services CY-BUSINESS">
         <Link href="/" aria-label="Retour à l’accueil CY-BUSINESS">
-          <Image src="/logo-cy-business.png" alt="" width={120} height={31} priority />
+          <Image src="/cy-business-icone-1024.png" alt="" width={34} height={34} priority />
+          <span>CY-BUSINESS</span>
         </Link>
         <Link href="/cy-rent"><Building2 size={15} /> CY-rent</Link>
       </nav>

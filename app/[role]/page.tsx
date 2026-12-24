@@ -63,7 +63,7 @@ export default async function RoleDashboard({
   if (authError && authError.name !== "AuthSessionMissingError") {
     return (
       <main className="dashboard-error">
-        <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={240} height={62} />
+        <Image src="/cy-business-icone-1024.png" alt="CY-BUSINESS" width={72} height={72} />
         <p>Connexion à Supabase impossible. Réessayez.</p>
       </main>
     );
@@ -79,7 +79,7 @@ export default async function RoleDashboard({
   if (profileError) {
     return (
       <main className="dashboard-error">
-        <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={240} height={62} />
+        <Image src="/cy-business-icone-1024.png" alt="CY-BUSINESS" width={72} height={72} />
         <h1>Profil indisponible</h1>
         <p>Vérifiez que le script SQL Supabase a été exécuté et que les politiques RLS sont actives.</p>
         <SignOutButton />
@@ -94,8 +94,8 @@ export default async function RoleDashboard({
       <main className="dashboard">
         <header className="topbar">
           <div className="topbar-brand">
-            <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
-            <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
+            <Image src="/cy-business-icone-1024.png" alt="CY-BUSINESS" width={44} height={44} />
+            <div className="topbar-brand-name"><strong>CY-BUSINESS</strong><small>CY-TRADE AFRICA</small></div>
           </div>
           <SignOutButton />
         </header>
@@ -113,8 +113,8 @@ export default async function RoleDashboard({
       <main className="dashboard">
         <header className="topbar">
           <div className="topbar-brand">
-            <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
-            <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
+            <Image src="/cy-business-icone-1024.png" alt="CY-BUSINESS" width={44} height={44} />
+            <div className="topbar-brand-name"><strong>CY-BUSINESS</strong><small>CY-TRADE AFRICA</small></div>
           </div>
           <SignOutButton />
         </header>
@@ -242,8 +242,8 @@ export default async function RoleDashboard({
     <main className="dashboard">
       <header className="topbar">
         <div className="topbar-brand">
-          <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={360} height={92} />
-          <Image className="topbar-logo" src="/logo-cy-trade-africa.svg" alt="CY-TRADE AFRICA" width={2354} height={307} />
+          <Image src="/cy-business-icone-1024.png" alt="CY-BUSINESS" width={44} height={44} />
+          <div className="topbar-brand-name"><strong>CY-BUSINESS</strong><small>CY-TRADE AFRICA</small></div>
         </div>
         <SignOutButton />
       </header>

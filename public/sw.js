@@ -3,11 +3,7 @@ const APP_SHELL = [
   "/",
   "/offline.html",
   "/manifest.json",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon-maskable-512.png",
-  "/logo-cy-business.png",
-  "/logo-cy-trade-africa.svg",
+  "/cy-business-icone-1024.png",
 ];
 
 self.addEventListener("install", (event) => {

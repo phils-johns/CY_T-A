@@ -40,7 +40,8 @@ export default async function CyRentPage() {
       <header className="rent-header">
         <div className="rent-brand">
           <Link className="rent-wordmark" href="/" aria-label="Accueil CY-BUSINESS">
-            <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} priority />
+            <Image src="/cy-business-icone-1024.png" alt="" width={44} height={44} priority />
+            <span>CY-BUSINESS</span>
           </Link>
           <span className="rent-brand-service">CY-rent</span>
         </div>
@@ -175,7 +176,8 @@ export default async function CyRentPage() {
       <footer className="rent-footer">
         <div className="rent-brand">
           <Link className="rent-wordmark" href="/" aria-label="Accueil CY-BUSINESS">
-            <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} />
+            <Image src="/cy-business-icone-1024.png" alt="" width={40} height={40} />
+            <span>CY-BUSINESS</span>
           </Link>
           <span className="rent-brand-service">CY-rent</span>
         </div>
