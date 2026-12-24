@@ -228,23 +228,23 @@ Pas de graphiques complexes en V1 : chiffres et listes lisibles d'abord.
 ## 9. Design / UI
 
 ### Identité visuelle
-- **Deux couleurs principales : blanc et orange.**
-  - Orange principal : `#FF6A00` · Orange foncé (hover/pressed) : `#E65F00` · Orange très clair (fonds) : `#FFF3EA`
+- **Couleurs principales : bleu océan profond, blanc et noir.**
+  - Bleu principal : `#0F4C75` · Bleu foncé (hover/pressed) : `#08324A` · Bleu très clair (fonds) : `#E8F3FA`
   - Fond : `#FFFFFF` · Surfaces : `#F7F7F7` · Bordures : `#EAEAEA`
   - Texte : `#111111` · Texte secondaire : `#6B6B6B`
   - Couleurs d'état (succès/erreur) utilisées **uniquement** pour les badges de statut, de façon discrète.
-- **Logo** : police **Savoye**, gras ; **« CY » en noir**, **« TRADE-AFRICA » en orange**. Fichiers fournis (SVG vectoriel + PNG) : utiliser le **SVG** tel quel, ne pas le retaper en texte.
+- **Logo** : utiliser le SVG vectoriel fourni tel quel, sans le retaper ni le recolorer ; le logo conserve donc ses couleurs d’origine. L’interface utilise le bleu océan profond.
 - La police Savoye sert **uniquement au logo**. Pour l'interface : **Inter** (via `next/font`), lisible et sobre.
 
 ### Style général
 - Interface **simple, aérée, mobile-first**, coins arrondis (12–16 px), ombres très légères.
 - **Gros boutons** (hauteur ≥ 48 px), textes courts, icônes `lucide-react`.
-- Bouton principal : fond orange, texte blanc. Bouton secondaire : contour orange, fond blanc.
+- Bouton principal : fond bleu océan, texte blanc. Bouton secondaire : contour bleu, fond blanc.
 - Badges de statut lisibles (texte + couleur douce, jamais la couleur seule).
 
 ### Navigation : le dock (obligatoire)
 - **Dock flottant en bas de l'écran**, centré, **transparent avec effet flou** (`backdrop-filter: blur`), coins très arrondis, bordure fine claire, marge au-dessus du bord (et de la zone sûre iPhone via `env(safe-area-inset-bottom)`).
-- 4 à 5 icônes max, **icône + petit libellé**, l'élément actif en **orange**.
+- 4 à 5 icônes max, **icône + petit libellé**, l'élément actif en **bleu océan profond**.
 - Dock **différent par rôle** :
   - Boutique : Accueil · Nouvelle demande (+) · Commandes · Profil
   - Producteur : Demandes · Commandes · Stock · Commissions · Profil
@@ -266,7 +266,7 @@ Pas de graphiques complexes en V1 : chiffres et listes lisibles d'abord.
 
 ## 10. PWA
 
-- `manifest.json` : nom « CY-TRADE AFRICA », `short_name` « CY-TRADE », `display: standalone`, `theme_color: #FF6A00`, `background_color: #FFFFFF`, `lang: fr`.
+- `manifest.json` : nom « CY-BUSINESS », `short_name` « CY-BUSINESS », `display: standalone`, `theme_color: #0F4C75`, `background_color: #FFFFFF`, `lang: fr`.
 - Icônes fournies : `icon-192.png`, `icon-512.png` (+ version *maskable*). À placer dans `/public/icons/`.
 - Service worker : mise en cache de la coquille de l'app (pages principales, icônes, logo) ; **les données Supabase ne sont pas mises en cache hors-ligne en V1**. Afficher un message clair « Pas de connexion » plutôt qu'une erreur technique.
 - Invite d'installation discrète (bouton « Installer l'app »).
@@ -286,7 +286,7 @@ Agrégateur de paiement (FedaPay ou PayDunya) avec reversements automatiques · 
 3. **Sécurité d'abord** : RLS sur toutes les tables ; la clé `service_role` n'est utilisée que dans du code serveur ; aucun secret dans le code ni dans Git (`.env.local` dans `.gitignore`).
 4. **Montants** : entiers en FCFA ; commission et transitions de statut calculées côté serveur/base.
 5. **Jamais de `localStorage` pour des données métier** : tout passe par Supabase.
-6. **UI conforme à la section 9** : orange/blanc, dock flou, gros boutons, français, logo SVG fourni.
+6. **UI conforme à la section 9** : bleu océan profond/blanc, dock flou, gros boutons, français, logo SVG fourni.
 7. **Textes d'interface en français**, simples, sans jargon (« Commission à régler », pas « commission_due »).
 8. **Code simple et lisible** : composants courts, noms clairs, pas d'abstraction inutile, pas de dépendance superflue.
 9. **Gère toujours** les états de chargement, les erreurs réseau et les listes vides (message + action suggérée).
