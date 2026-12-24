@@ -1686,3 +1686,93 @@ button { cursor: pointer; }
   .business-solution-card { border-radius: 16px; }
   .rent-contact { border-radius: 16px; }
 }
+
+.business-page {
+  --business-muted: #4b4b4b;
+}
+.business-header {
+  padding: 0 20px;
+  border-radius: 0 0 16px 16px;
+  background: rgba(255,255,255,.96);
+}
+.business-navigation > a { color: #414141; font-size: 14px; }
+.business-hero-copy {
+  padding: 28px;
+  border: 1px solid rgba(234,234,234,.9);
+  border-radius: 18px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+.business-eyebrow { font-size: 12px; }
+.business-hero h1 { font-size: clamp(56px, 6.8vw, 91px); }
+.business-hero-copy > p { font-size: 17px; color: #444; }
+.business-primary-button { min-height: 66px; padding: 0 23px; font-size: 13px; }
+.business-secondary-link { font-size: 13px; color: #444 !important; }
+.business-hero-note { font-size: 12px; color: #444; }
+.business-section-heading h2,
+.business-vision h2 { font-size: clamp(42px, 4.6vw, 60px); }
+.business-section-heading > p,
+.business-vision-copy p { color: #444; font-size: 14px; }
+.business-solutions,
+.business-vision {
+  padding-right: clamp(20px, 4vw, 48px);
+  padding-left: clamp(20px, 4vw, 48px);
+  border: 1px solid rgba(234,234,234,.9);
+  border-radius: 18px;
+  background: rgba(255,255,255,.97);
+}
+.business-solutions { margin-bottom: 28px; }
+.business-solution-index { font-size: 9px; }
+.business-visual-word { font-size: 31px; }
+.business-solution-content { padding: 31px 25px 28px; }
+.business-solution-kicker { font-size: 10px; }
+.business-solution-content h3 { font-size: clamp(25px, 2.6vw, 33px); }
+.business-solution-content > p { color: #444; font-size: 13px; }
+.business-solution-content ul { color: #444; font-size: 10px; }
+.business-card-link,
+.business-vision-copy a { font-size: 12px; }
+.business-values h3 { font-size: 23px; }
+.business-values p { color: #444; font-size: 12px; }
+.business-contact .business-eyebrow { color: #ffd2b8; }
+.business-contact h2 { font-size: clamp(29px, 3.9vw, 46px); }
+.business-contact-actions a { min-height: 58px; padding: 0 17px; font-size: 12px; }
+.business-footer {
+  padding: 0 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  background: rgba(255,255,255,.97);
+}
+.business-footer > span,
+.business-footer > small { color: #444; font-size: 10px; }
+
+@media (max-width: 700px) {
+  .business-header { padding: 0 12px; }
+  .business-navigation > a { font-size: 12px; }
+  .business-hero-copy { padding: 21px 17px; }
+  .business-eyebrow { font-size: 10px; }
+  .business-hero h1 { font-size: clamp(50px, 13.3vw, 75px); }
+  .business-hero-copy > p { font-size: 14px; }
+  .business-primary-button { min-height: 60px; padding: 0 15px; font-size: 12px; }
+  .business-secondary-link { font-size: 12px; }
+  .business-hero-note { font-size: 10px; }
+  .business-section-heading h2,
+  .business-vision h2 { font-size: clamp(38px, 9vw, 49px); }
+  .business-section-heading > p,
+  .business-vision-copy p { font-size: 12px; }
+  .business-solution-card { grid-template-columns: .68fr 1.32fr; }
+  .business-solution-visual { min-height: 350px; }
+  .business-solution-index { font-size: 8px; }
+  .business-visual-word { font-size: 24px; }
+  .business-solution-content { padding: 20px 14px; }
+  .business-solution-kicker { font-size: 9px; }
+  .business-solution-content h3 { font-size: 22px; }
+  .business-solution-content > p { font-size: 11px; }
+  .business-solution-content ul { font-size: 9px; }
+  .business-card-link,
+  .business-vision-copy a { font-size: 10px; }
+  .business-values h3 { font-size: 19px; }
+  .business-values p { font-size: 10px; }
+  .business-contact h2 { font-size: 29px; }
+  .business-contact-actions a { min-height: 48px; font-size: 10px; }
+  .business-footer > small { font-size: 9px; }
+}
