@@ -1,20 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   --brand-blue: #0f4c75;
+  --brand-blue-light: #3282b8;
   --brand-blue-dark: #08324a;
-  --brand-blue-pale: #e8f3fa;
+  --brand-blue-pale: #eef6fc;
   --brand-black: #111111;
-  --brand-ivory: #faf9f5;
+  --brand-ivory: #f7fafc;
   --orange: var(--brand-blue);
   --orange-dark: var(--brand-blue-dark);
   --orange-pale: var(--brand-blue-pale);
   --text: var(--brand-black);
-  --muted: #46545d;
-  --page-background: #eef5f9;
-  --surface: #edf1f3;
-  --card-surface: rgba(255, 255, 255, .4);
-  --border: #cbd4d8;
+  --muted: #425168;
+  --page-background: #eef6fc;
+  --surface: #f4f8fb;
+  --card-surface: rgba(255, 255, 255, .92);
+  --border: #d8e5ef;
 }
 
 * { box-sizing: border-box; }
@@ -22,13 +23,10 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  font-family: Inter, Arial, sans-serif;
-  font-weight: 700;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 500;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 12% 10%, rgba(15, 76, 117, .58), transparent 38%),
-    radial-gradient(ellipse at 88% 84%, rgba(255, 255, 255, .96), transparent 40%),
-    linear-gradient(135deg, #fff 0%, #b9d9ea 48%, #f1f7fb 100%);
+  background: var(--brand-blue-pale);
 }
 
 button, input { font: inherit; }
@@ -56,13 +54,12 @@ button { cursor: pointer; }
   align-items: center;
   padding: max(36px, env(safe-area-inset-top)) 20px 28px;
   background:
-    radial-gradient(circle at 85% 15%, rgba(15,76,117,.68), transparent 28%),
-    radial-gradient(circle at 12% 80%, rgba(255,255,255,.94), transparent 38%),
-    linear-gradient(140deg, #f5f9fc 0%, #9ecbe2 52%, #fff 100%);
+    radial-gradient(circle at 85% 15%, rgba(50,130,184,.12), transparent 28%),
+    linear-gradient(140deg, #fff 0%, var(--brand-blue-pale) 100%);
 }
 
 .auth-brand {
-  width: min(260px, 72%);
+  width: min(360px, 88%);
   margin: 8px 0 52px;
   padding: 9px 13px;
   border: 1px solid rgba(255,255,255,.2);
@@ -126,11 +123,15 @@ button { cursor: pointer; }
   height: auto;
   display: block;
 }
-.auth-brand img:first-child {
-  width: 62%;
-  margin: 0 auto 9px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eaeaea;
+.auth-brand img:first-child { width: 100%; }
+.auth-service-label {
+  display: block;
+  margin-top: 7px;
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-align: center;
 }
 
 .auth-card {
@@ -420,7 +421,7 @@ button { cursor: pointer; }
   height: 82px;
   border: 0;
   border-radius: 16px;
-  background: linear-gradient(135deg, #ff7900 0%, #ff5a00 100%);
+  background: linear-gradient(135deg, #3282b8 0%, #0f4c75 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -979,6 +980,7 @@ button { cursor: pointer; }
 }
 .dashboard-error h1 { margin: 0 0 10px; font-size: 20px; }
 .dashboard-error p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.dashboard-error > img { display: block; width: min(240px, 100%); height: auto; margin-bottom: 18px; }
 .dashboard-error .exit-preview { margin-top: 12px; }
 .empty-state {
   padding: 16px;
@@ -1631,8 +1633,6 @@ button { cursor: pointer; }
   animation: business-background-drift 28s ease-in-out infinite alternate;
 }
 .business-page > * { position: relative; z-index: 1; }
-.business-page,
-.business-page * { font-weight: 700 !important; }
 @keyframes business-background-drift {
   0% { background-position: 0% 0%, 100% 0%, 0% 0%; }
   50% { background-position: 100% 70%, 0% 100%, 65% 45%; }
@@ -1706,7 +1706,7 @@ button { cursor: pointer; }
 .rent-contact-button svg { color: #fff; }
 .rent-dock-current { color: var(--orange-dark) !important; background: var(--orange-pale); }
 .rent-dock-trade { border-color: #eaeaea; }
-.rent-dock-trade > span:first-child { background: #111; }
+.rent-dock-trade > span:first-child { background: #3282b8; }
 .rent-admin-public-link,
 .rent-admin-panel > a { color: var(--orange-dark); }
 .rent-admin-panel-heading h2,
@@ -1813,4 +1813,239 @@ button { cursor: pointer; }
   .business-contact h2 { font-size: 29px; }
   .business-contact-actions a { min-height: 48px; font-size: 10px; }
   .business-footer > small { font-size: 9px; }
+}
+
+/* CY-BUSINESS identity, shared across public, account, and admin pages. */
+html,
+body {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  color: #425168;
+  background: #eef6fc;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+.auth-screen,
+.dashboard {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(50, 130, 184, .13), transparent 38%),
+    linear-gradient(145deg, #fff 0%, #eef6fc 80%);
+}
+
+.auth-brand,
+.topbar,
+.dashboard-content,
+.auth-card,
+.workflow-form {
+  border-color: #d8e5ef;
+  box-shadow: 0 12px 32px rgba(15, 76, 117, .08);
+}
+
+.topbar-brand > img:first-child {
+  width: 104px;
+  height: 42px;
+  padding-right: 12px;
+}
+
+.topbar-logo {
+  width: min(150px, 38vw);
+  height: 32px;
+}
+
+.rent-page,
+.rent-admin {
+  --rent-ink: #0f4c75;
+  --rent-muted: #425168;
+  --rent-accent: #0f4c75;
+  --rent-accent-dark: #08324a;
+  --rent-paper: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  color: #425168;
+}
+
+.rent-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rent-wordmark {
+  display: flex;
+  align-items: center;
+  width: clamp(150px, 19vw, 220px);
+  min-width: 0;
+}
+
+.rent-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rent-brand-service {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #0f4c75;
+  background: #eef6fc;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rent-admin-panel {
+  margin-top: 28px;
+}
+
+.rent-hero h1,
+.rent-section-heading h2,
+.rent-approach h2,
+.rent-contact h2,
+.rent-listing-details h3,
+.rent-photo-label strong,
+.rent-price strong,
+.rent-admin-intro h1,
+.rent-admin-panel-heading h2,
+.rent-admin-list-heading h2 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+.rent-contact {
+  background: #0f4c75;
+}
+
+.rent-contact-button {
+  background: #3282b8;
+}
+
+.rent-contact-button:hover,
+.rent-admin-submit:hover,
+.rent-listing-contact:hover {
+  background: #08324a;
+}
+
+.business-page {
+  --business-ink: #0f4c75;
+  --business-muted: #425168;
+  --business-accent: #0f4c75;
+  --business-paper: #fff;
+  color: #425168;
+  background: #fff;
+  background-image: none;
+  animation: none;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.business-page,
+.business-page * {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+.business-wordmark {
+  width: clamp(180px, 23vw, 260px);
+  min-width: 0;
+}
+
+.business-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.business-header {
+  background: #fff;
+}
+
+.business-hero-copy,
+.business-solutions,
+.business-vision,
+.business-footer {
+  border-color: #d8e5ef;
+  background: #fff;
+}
+
+.business-hero h1,
+.business-section-heading h2,
+.business-vision h2,
+.business-values h3,
+.business-solution-content h3,
+.business-contact h2 {
+  color: #0f4c75;
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+.business-hero h1 em,
+.business-vision h2 em {
+  color: #3282b8;
+}
+
+.business-eyebrow,
+.business-solution-kicker,
+.business-card-link svg,
+.business-nav-cta svg,
+.business-hero-note svg {
+  color: #0f4c75;
+}
+
+.business-primary-button,
+.business-contact {
+  background: #0f4c75;
+}
+
+.business-primary-button:hover {
+  background: #08324a;
+}
+
+.business-contact-icon {
+  color: #fff;
+  background: #3282b8;
+}
+
+.business-contact .business-eyebrow,
+.business-contact h2 {
+  color: #fff;
+}
+
+.business-contact-actions a {
+  background: #3282b8;
+}
+
+.business-trade-visual {
+  background: linear-gradient(145deg, #3282b8, #0f4c75);
+}
+
+.business-rent-visual {
+  background: linear-gradient(145deg, #eef6fc, #d9eefa);
+}
+
+.cy-trade-return a {
+  border-color: #d8e5ef;
+  color: #0f4c75;
+}
+
+.cy-trade-return a img {
+  display: block;
+  width: 120px;
+  height: 31px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .business-wordmark { width: min(200px, 62vw); }
+  .rent-wordmark { width: min(164px, 48vw); }
+  .rent-brand { gap: 7px; }
+  .rent-brand-service { padding: 4px 7px; font-size: 9px; }
+  .rent-footer .rent-wordmark { width: min(145px, 43vw); }
+  .topbar-brand { gap: 7px; }
+  .topbar-brand > img:first-child { width: 82px; padding-right: 8px; }
+  .topbar-logo { width: min(125px, 34vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-page { animation: none; }
 }

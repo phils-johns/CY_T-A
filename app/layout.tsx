@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "Découvrez les services CY-BUSINESS : CY-TRADE AFRICA et CY-rent.",
   manifest: "/manifest.json",
   icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
+    icon: "/logo-cy-business.png",
+    apple: "/logo-cy-business.png",
   },
 };
 

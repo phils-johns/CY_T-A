@@ -61,7 +61,12 @@ export default async function RoleDashboard({
   const { data: authData, error: authError } = await supabase.auth.getUser();
 
   if (authError && authError.name !== "AuthSessionMissingError") {
-    return <main className="dashboard-error">Connexion à Supabase impossible. Réessayez.</main>;
+    return (
+      <main className="dashboard-error">
+        <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={240} height={62} />
+        <p>Connexion à Supabase impossible. Réessayez.</p>
+      </main>
+    );
   }
   if (!authData.user) redirect("/cy-trade");
 
@@ -74,6 +79,7 @@ export default async function RoleDashboard({
   if (profileError) {
     return (
       <main className="dashboard-error">
+        <Image src="/logo-cy-business.png" alt="CY-BUSINESS" width={240} height={62} />
         <h1>Profil indisponible</h1>
         <p>Vérifiez que le script SQL Supabase a été exécuté et que les politiques RLS sont actives.</p>
         <SignOutButton />

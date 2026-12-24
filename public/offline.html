@@ -6,12 +6,10 @@
     <meta name="theme-color" content="#0F4C75">
     <title>Hors connexion · CY-TRADE AFRICA</title>
     <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: linear-gradient(135deg, #faf9f5, #d9edf8 58%, #fff); color: #111; font: 700 16px Arial, sans-serif; text-align: center; }
-      main { width: min(420px, 100%); padding: 28px 22px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.75); border-radius: 24px; background: rgba(255,255,255,.75); }
-      .brand { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 22px; }
-      .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #111; color: #fff; font-size: 12px; }
-      .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; }
-      .brand-name span { color: #0f4c75; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: linear-gradient(135deg, #fff, #eef6fc); color: #425168; font: 500 16px "Space Grotesk", Arial, sans-serif; text-align: center; }
+      main { width: min(420px, 100%); padding: 28px 22px; box-sizing: border-box; border: 1px solid #d8e5ef; border-radius: 24px; background: #fff; box-shadow: 0 12px 32px rgba(15,76,117,.08); }
+      .brand { display: block; width: min(300px, 100%); margin: 0 auto 22px; }
+      .brand img { display: block; width: 100%; height: auto; }
       h1 { margin-top: 0; font-size: 24px; }
       p { line-height: 1.6; }
       button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #0f4c75; color: white; font: inherit; }
@@ -19,10 +17,7 @@
   </head>
   <body>
     <main>
-      <div class="brand" aria-label="CY-BUSINESS">
-        <span class="brand-mark">CY</span>
-        <span class="brand-name">CY<span>-BUSINESS</span></span>
-      </div>
+      <div class="brand"><img src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement"></div>
       <h1>Pas de connexion</h1>
       <p>Reconnectez-vous à internet pour consulter vos commandes et les données de votre compte.</p>
       <button type="button" onclick="location.reload()">Réessayer</button>

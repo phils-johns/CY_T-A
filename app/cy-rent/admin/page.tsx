@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 import { RentListingsManager } from "../admin-form";
@@ -9,6 +10,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+function RentAdminBrand() {
+  return (
+    <header className="rent-admin-header">
+      <div className="rent-brand">
+        <Link className="rent-wordmark" href="/" aria-label="Accueil CY-BUSINESS">
+          <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} />
+        </Link>
+        <span className="rent-brand-service">CY-rent</span>
+      </div>
+      <Link className="rent-admin-public-link" href="/cy-rent">Voir le site <span aria-hidden="true">↗</span></Link>
+    </header>
+  );
+}
+
 export default async function CyRentAdminPage() {
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
@@ -16,6 +31,7 @@ export default async function CyRentAdminPage() {
   if (authError && authError.name !== "AuthSessionMissingError") {
     return (
       <main className="rent-admin">
+        <RentAdminBrand />
         <section className="rent-admin-panel" role="alert">
           <h1>Connexion indisponible</h1>
           <p>Impossible de vérifier votre session. Réessayez.</p>
@@ -35,6 +51,7 @@ export default async function CyRentAdminPage() {
   if (profileError) {
     return (
       <main className="rent-admin">
+        <RentAdminBrand />
         <section className="rent-admin-panel" role="alert">
           <h1>Profil indisponible</h1>
           <p>Impossible de vérifier les droits du compte. Réessayez ou contactez l’administration.</p>
@@ -46,6 +63,7 @@ export default async function CyRentAdminPage() {
   if (!profile || profile.role !== "admin" || !profile.is_active) {
     return (
       <main className="rent-admin">
+        <RentAdminBrand />
         <section className="rent-admin-panel">
           <h1>Accès réservé</h1>
           <p>Connectez-vous avec un compte administrateur CY-TRADE actif pour gérer les annonces.</p>
@@ -62,10 +80,7 @@ export default async function CyRentAdminPage() {
 
   return (
     <main className="rent-admin">
-      <header className="rent-admin-header">
-        <Link className="rent-wordmark" href="/cy-rent" aria-label="Retour à CY-rent">CY<span>-rent</span><i>.</i></Link>
-        <Link className="rent-admin-public-link" href="/cy-rent">Voir le site <span aria-hidden="true">↗</span></Link>
-      </header>
+      <RentAdminBrand />
       <section className="rent-admin-intro">
         <span className="rent-overline">Espace administration</span>
         <h1>Gérer les logements</h1>

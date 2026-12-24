@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,8 +18,7 @@ export default function HomePage() {
     <main className="business-page">
       <header className="business-header">
         <Link className="business-wordmark" href="/" aria-label="CY-BUSINESS, accueil">
-          <span className="business-mark">CY</span>
-          <span className="business-brand-text">CY<span>-BUSINESS</span></span>
+          <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} priority />
         </Link>
         <nav className="business-navigation" aria-label="Navigation principale">
           <a href="#solutions">Nos solutions</a>
@@ -139,8 +139,7 @@ export default function HomePage() {
 
       <footer className="business-footer">
         <Link className="business-wordmark" href="/" aria-label="CY-BUSINESS, accueil">
-          <span className="business-mark">CY</span>
-          <span className="business-brand-text">CY<span>-BUSINESS</span></span>
+          <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} />
         </Link>
         <span>Des services utiles. Des liens qui comptent.</span>
         <small>© {new Date().getFullYear()} CY-BUSINESS · Togo</small>

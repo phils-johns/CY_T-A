@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -37,9 +38,12 @@ export default async function CyRentPage() {
   return (
     <main className="rent-page">
       <header className="rent-header">
-        <a className="rent-wordmark" href="#accueil" aria-label="CY-rent, accueil">
-          CY<span>-rent</span><i>.</i>
-        </a>
+        <div className="rent-brand">
+          <Link className="rent-wordmark" href="/" aria-label="Accueil CY-BUSINESS">
+            <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} priority />
+          </Link>
+          <span className="rent-brand-service">CY-rent</span>
+        </div>
         <nav className="rent-desktop-nav" aria-label="Navigation principale">
           <a href="#logements">Nos logements</a>
           <a href="#engagements">Notre accompagnement</a>
@@ -169,7 +173,12 @@ export default async function CyRentPage() {
       </section>
 
       <footer className="rent-footer">
-        <a className="rent-wordmark" href="#accueil" aria-label="CY-rent, accueil">CY<span>-rent</span><i>.</i></a>
+        <div className="rent-brand">
+          <Link className="rent-wordmark" href="/" aria-label="Accueil CY-BUSINESS">
+            <Image src="/logo-cy-business.png" alt="CY-BUSINESS — Commerce · Logement" width={360} height={92} />
+          </Link>
+          <span className="rent-brand-service">CY-rent</span>
+        </div>
         <span>Des clés pour vous sentir chez vous.</span>
         <small>© {new Date().getFullYear()} CY-rent <a href="/cy-rent/admin">Administration</a></small>
       </footer>
